@@ -291,205 +291,265 @@
       <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
       <main id="main-content" class="container-main">
-        <section class="p-card page-hero reveal in">
-          <div class="page-hero-copy">
-            <span class="page-kicker">03 / Projects</span>
-            <h1 class="page-title">Selected work &amp; experiments.</h1>
-            <p class="page-subtitle">
-              Hover any card to expand its summary, stack tags, and quick links.
-            </p>
+        <section class="carousel-section reveal in" aria-label="Featured projects carousel">
+          <div class="carousel-heading">
+            <div>
+              <span class="page-kicker">03 / Projects</span>
+              <h1 class="gradient-title">Projects</h1>
+            </div>
+            <span class="carousel-hint">Drag, click side cards, or use ← / → arrows</span>
           </div>
-          <a
-            class="btn-soft-pill"
-            href="https://github.com/Anny100"
-            target="_blank"
-            rel="noreferrer noopener"
+
+          <div
+            class="carousel-stage"
+            id="projectCarousel"
+            tabindex="0"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Anis Ahmed projects showcase"
           >
-            GitHub Profile ↗
-          </a>
-        </section>
-
-        <section class="dash-section reveal in">
-          <div class="overlay-projects-grid">
-            <!-- Project 1: Wedding Invite Manager -->
-            <article class="p-card overlay-card" id="projectCard1">
-              <div class="overlay-bg preview-desktop" aria-hidden="true">
-                <div class="mini-window">
-                  <div class="mini-bar">
-                    <span class="m-dot r"></span>
-                    <span class="m-dot y"></span>
-                    <span class="m-dot g"></span>
-                    <span class="m-title">Wedding Invite Manager</span>
-                  </div>
-                  <div class="mini-body">
-                    <div class="mini-pills">
-                      <span class="active">All Guests</span>
-                      <span>+ Add</span>
-                      <span>CRUD</span>
-                    </div>
-                    <div class="mini-row">
-                      <span class="bar w70"></span>
-                      <span class="st invited">Invited</span>
-                    </div>
-                    <div class="mini-row">
-                      <span class="bar w50"></span>
-                      <span class="st confirmed">Confirmed</span>
-                    </div>
-                    <div class="mini-row">
-                      <span class="bar w60"></span>
-                      <span class="st pending">Pending</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="overlay-sheet">
-                <div class="sheet-fade" aria-hidden="true">
-                  <span class="sheet-cta">Full Case Study →</span>
-                </div>
-                <div class="sheet-content">
-                  <div class="sheet-head">
-                    <span class="sheet-badge">Academic Project</span>
-                    <span class="sheet-stack">Java · MySQL</span>
-                  </div>
-                  <h3 class="sheet-title">Wedding Invite Manager</h3>
-                  <p class="sheet-desc">
-                    Desktop app built with Java Swing and JDBC connected to
-                    MySQL for full CRUD guest-list and invitation tracking.
-                    Simplifies event organization and eliminates manual
-                    spreadsheets.
-                  </p>
-                  <div class="sheet-tags">
-                    <span>Java Swing</span>
-                    <span>JDBC</span>
-                    <span>MySQL</span>
-                    <span>CRUD</span>
-                  </div>
-                  <div class="sheet-actions">
-                    <button type="button" class="sheet-btn primary" id="openProjectModal">
-                      Case Study
-                    </button>
-                    <a
-                      class="sheet-btn ghost"
-                      href="https://github.com/Anny100"
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >
-                      GitHub ↗
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 2: Personal Portfolio -->
-            <article class="p-card overlay-card">
-              <div class="overlay-bg preview-web" aria-hidden="true">
-                <div class="mini-window">
-                  <div class="mini-bar">
-                    <span class="m-dot r"></span>
-                    <span class="m-dot y"></span>
-                    <span class="m-dot g"></span>
-                    <span class="m-title">anis-ahmed.portfolio</span>
-                  </div>
-                  <div class="mini-body web-preview">
-                    <div class="wp-top">
-                      <span class="wp-avatar"></span>
-                      <div class="wp-lines">
-                        <span class="bar w70"></span>
-                        <span class="bar w50"></span>
+            <div class="carousel-track">
+              <!-- Slide 1: Wedding Invite Manager -->
+              <div class="showcase-slide" data-pos="0">
+                <article class="showcase-card">
+                  <div class="showcase-preview glow-violet" aria-hidden="true">
+                    <div class="mini-window">
+                      <div class="mini-bar">
+                        <span class="m-dot r"></span>
+                        <span class="m-dot y"></span>
+                        <span class="m-dot g"></span>
+                        <span class="m-title">Wedding Invite Manager — Swing</span>
+                      </div>
+                      <div class="mini-body">
+                        <div class="mini-pills">
+                          <span class="active">All Guests</span>
+                          <span>+ Add</span>
+                          <span>CRUD</span>
+                        </div>
+                        <div class="mini-row">
+                          <span class="bar w70"></span>
+                          <span class="st invited">Invited</span>
+                        </div>
+                        <div class="mini-row">
+                          <span class="bar w50"></span>
+                          <span class="st confirmed">Confirmed</span>
+                        </div>
+                        <div class="mini-row">
+                          <span class="bar w60"></span>
+                          <span class="st pending">Pending</span>
+                        </div>
                       </div>
                     </div>
-                    <div class="wp-grid">
-                      <span></span>
-                      <span></span>
-                      <span></span>
-                    </div>
                   </div>
-                </div>
-              </div>
 
-              <div class="overlay-sheet">
-                <div class="sheet-fade" aria-hidden="true">
-                  <span class="sheet-cta">View on GitHub →</span>
-                </div>
-                <div class="sheet-content">
-                  <div class="sheet-head">
-                    <span class="sheet-badge">Web Project</span>
-                    <span class="sheet-stack">HTML · CSS · JS</span>
+                  <div class="showcase-copy">
+                    <h2 class="showcase-title">Wedding Invite Manager</h2>
+                    <p class="showcase-desc">
+                      A desktop application built with Java Swing and JDBC connected
+                      to MySQL to organize wedding guest lists and track invitations.
+                    </p>
+                    <p class="showcase-subdesc">
+                      Supports full CRUD workflows with a clean interface that
+                      simplifies tracking and replaces manual spreadsheets.
+                    </p>
                   </div>
-                  <h3 class="sheet-title">Personal Portfolio Website</h3>
-                  <p class="sheet-desc">
-                    Multi-page responsive dashboard portfolio with dual
-                    dark/light theme switching, view transitions, tactile bento
-                    cards, and zero frameworks.
-                  </p>
-                  <div class="sheet-tags">
-                    <span>HTML5</span>
-                    <span>CSS3</span>
-                    <span>JavaScript</span>
-                    <span>A11y</span>
+
+                  <div class="showcase-tech-row" aria-label="Technologies used">
+                    <span class="tech-icon-chip" title="Java">Java</span>
+                    <span class="tech-icon-chip" title="Java Swing">Swing</span>
+                    <span class="tech-icon-chip" title="JDBC">JDBC</span>
+                    <span class="tech-icon-chip" title="MySQL">MySQL</span>
+                    <span class="tech-icon-chip" title="OOP">OOP</span>
+                    <span class="tech-icon-chip" title="CRUD">CRUD</span>
                   </div>
-                  <div class="sheet-actions">
+
+                  <div class="showcase-footer">
                     <a
-                      class="sheet-btn primary"
+                      class="showcase-action"
                       href="https://github.com/Anny100"
                       target="_blank"
                       rel="noreferrer noopener"
                     >
-                      Source Code ↗
+                      <span>GitHub</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.52 11.52 0 0 1 3.003-.404c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z" />
+                      </svg>
+                    </a>
+                    <button type="button" class="showcase-action" id="openProjectModal">
+                      <span>Case Study</span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                      </svg>
+                    </button>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Slide 2: Personal Portfolio Website -->
+              <div class="showcase-slide" data-pos="1">
+                <article class="showcase-card">
+                  <div class="showcase-preview glow-blue" aria-hidden="true">
+                    <div class="mini-window">
+                      <div class="mini-bar">
+                        <span class="m-dot r"></span>
+                        <span class="m-dot y"></span>
+                        <span class="m-dot g"></span>
+                        <span class="m-title">anis-ahmed.portfolio</span>
+                      </div>
+                      <div class="mini-body web-preview">
+                        <div class="wp-top">
+                          <span class="wp-avatar"></span>
+                          <div class="wp-lines">
+                            <span class="bar w70"></span>
+                            <span class="bar w50"></span>
+                          </div>
+                        </div>
+                        <div class="wp-grid">
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="showcase-copy">
+                    <h2 class="showcase-title">Anis Ahmed — Portfolio Website</h2>
+                    <p class="showcase-desc">
+                      Multi-page responsive portfolio showcasing my skills,
+                      education, projects, and contact options in a clean
+                      dashboard layout.
+                    </p>
+                    <p class="showcase-subdesc">
+                      Features dual dark/light theme switching with circular View
+                      Transitions, accessible navigation, and this 3D project carousel.
+                    </p>
+                  </div>
+
+                  <div class="showcase-tech-row" aria-label="Technologies used">
+                    <span class="tech-icon-chip" title="HTML5">HTML5</span>
+                    <span class="tech-icon-chip" title="CSS3">CSS3</span>
+                    <span class="tech-icon-chip" title="JavaScript">JS</span>
+                    <span class="tech-icon-chip" title="Accessibility">A11y</span>
+                    <span class="tech-icon-chip" title="Responsive UI">RWD</span>
+                  </div>
+
+                  <div class="showcase-footer">
+                    <a
+                      class="showcase-action"
+                      href="https://github.com/Anny100"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      <span>GitHub</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.52 11.52 0 0 1 3.003-.404c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z" />
+                      </svg>
+                    </a>
+                    <a class="showcase-action" href="index.html">
+                      <span>Demo</span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                      </svg>
                     </a>
                   </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 3: Next Project In Progress -->
-            <article class="p-card overlay-card card-upcoming">
-              <div class="overlay-bg preview-upcoming" aria-hidden="true">
-                <div class="upcoming-orbit">
-                  <span class="orbit-ring"></span>
-                  <span class="orbit-core">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-                    </svg>
-                  </span>
-                </div>
+                </article>
               </div>
 
-              <div class="overlay-sheet">
-                <div class="sheet-fade" aria-hidden="true">
-                  <span class="sheet-cta">Follow on LeetCode →</span>
-                </div>
-                <div class="sheet-content">
-                  <div class="sheet-head">
-                    <span class="sheet-badge accent">In Progress</span>
-                    <span class="sheet-stack">DSA · Web</span>
+              <!-- Slide 3: Next Project In Progress -->
+              <div class="showcase-slide" data-pos="-1">
+                <article class="showcase-card">
+                  <div class="showcase-preview glow-teal" aria-hidden="true">
+                    <div class="upcoming-orbit" style="margin-bottom:0;">
+                      <span class="orbit-ring"></span>
+                      <span class="orbit-core">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                        </svg>
+                      </span>
+                    </div>
                   </div>
-                  <h3 class="sheet-title">Next Project Coming Soon</h3>
-                  <p class="sheet-desc">
-                    Exploring new ideas in Java, Python, and full-stack web
-                    development while sharpening problem solving regularly on
-                    LeetCode.
-                  </p>
-                  <div class="sheet-tags">
-                    <span>Java</span>
-                    <span>Python</span>
-                    <span>DSA</span>
+
+                  <div class="showcase-copy">
+                    <h2 class="showcase-title">Next Project — In Progress</h2>
+                    <p class="showcase-desc">
+                      Currently exploring practical ideas across Java, Python,
+                      and full-stack web development to add to this showcase.
+                    </p>
+                    <p class="showcase-subdesc">
+                      Practicing data structures and algorithms regularly on
+                      LeetCode while learning new frameworks and tools.
+                    </p>
                   </div>
-                  <div class="sheet-actions">
+
+                  <div class="showcase-tech-row" aria-label="Technologies explored">
+                    <span class="tech-icon-chip" title="Java">Java</span>
+                    <span class="tech-icon-chip" title="Python">Python</span>
+                    <span class="tech-icon-chip" title="SQL">SQL</span>
+                    <span class="tech-icon-chip" title="DSA">DSA</span>
+                    <span class="tech-icon-chip" title="Web">Web</span>
+                  </div>
+
+                  <div class="showcase-footer">
                     <a
-                      class="sheet-btn ghost"
+                      class="showcase-action"
+                      href="https://github.com/Anny100"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      <span>GitHub</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.52 11.52 0 0 1 3.003-.404c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z" />
+                      </svg>
+                    </a>
+                    <a
+                      class="showcase-action"
                       href="https://leetcode.com/u/24_ahmed/"
                       target="_blank"
                       rel="noreferrer noopener"
                     >
-                      LeetCode ↗
+                      <span>LeetCode</span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                      </svg>
                     </a>
                   </div>
-                </div>
+                </article>
               </div>
-            </article>
+            </div>
+          </div>
+
+          <div class="carousel-controls" aria-label="Project carousel controls">
+            <button
+              type="button"
+              id="carouselPrev"
+              class="carousel-nav-btn"
+              aria-label="Previous project"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <div class="carousel-dots" role="tablist" aria-label="Choose a project">
+              <button type="button" class="carousel-dot active" role="tab" aria-selected="true" aria-label="Show Wedding Invite Manager" data-slide-to="0"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Show Personal Portfolio Website" data-slide-to="1"></button>
+              <button type="button" class="carousel-dot" role="tab" aria-selected="false" aria-label="Show Next Project" data-slide-to="2"></button>
+            </div>
+
+            <button
+              type="button"
+              id="carouselNext"
+              class="carousel-nav-btn"
+              aria-label="Next project"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
           </div>
         </section>
 
@@ -515,7 +575,7 @@
               <span>OOP</span>
             </div>
           </div>
-          <div class="overlay-bg preview-desktop" style="position:relative; border-radius:18px; min-height:220px; align-items:center;" aria-hidden="true">
+          <div class="overlay-bg preview-desktop spotlight-preview" aria-hidden="true">
             <div class="mini-window">
               <div class="mini-bar">
                 <span class="m-dot r"></span>

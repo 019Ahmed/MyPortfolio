@@ -121,6 +121,15 @@
       setMenuOpen(false);
     });
   }
+  window.addEventListener(
+    "resize",
+    function () {
+      if (window.innerWidth > 900 && mobileDrawer && !mobileDrawer.hidden) {
+        setMenuOpen(false);
+      }
+    },
+    { passive: true }
+  );
 
   /* ------------------------------------------------------------------------
      Smooth Anchor Scrolling
@@ -257,64 +266,13 @@
   }
 
   /* ------------------------------------------------------------------------
-     Scroll Reveal & Animated Skill Tile Rings
+     Scroll Reveal
      ------------------------------------------------------------------------ */
   var reveals = document.querySelectorAll(".reveal");
-  var RING_CIRCUMFERENCE = 2 * Math.PI * 42; // r="42" => ~263.89
-
-  function animateSkillTile(tile, instant) {
-    if (tile.getAttribute("data-animated") === "true") return;
-    tile.setAttribute("data-animated", "true");
-
-    var percent = parseFloat(tile.getAttribute("data-percent") || "0");
-    var arc = tile.querySelector(".dial-progress");
-    var valueEl = tile.querySelector(".dial-value");
-    var offset = RING_CIRCUMFERENCE * (1 - percent / 100);
-
-    if (arc) {
-      arc.style.strokeDasharray = String(RING_CIRCUMFERENCE);
-      if (instant) {
-        arc.style.strokeDashoffset = String(offset);
-      } else {
-        requestAnimationFrame(function () {
-          arc.style.strokeDashoffset = String(offset);
-        });
-      }
-    }
-
-    if (valueEl) {
-      if (instant) {
-        valueEl.textContent = String(Math.round(percent));
-        return;
-      }
-      var start = performance.now();
-      var duration = 900;
-      function tickNumber(now) {
-        var t = Math.min(1, (now - start) / duration);
-        var eased = 1 - Math.pow(1 - t, 3);
-        valueEl.textContent = String(Math.round(percent * eased));
-        if (t < 1) requestAnimationFrame(tickNumber);
-      }
-      requestAnimationFrame(tickNumber);
-    }
-  }
-
-  function animateTilesIn(scope, instant) {
-    scope.querySelectorAll(".skill-tile").forEach(function (tile, idx) {
-      if (instant) {
-        animateSkillTile(tile, true);
-      } else {
-        setTimeout(function () {
-          animateSkillTile(tile, false);
-        }, idx * 70);
-      }
-    });
-  }
 
   if (prefersReducedMotion || !("IntersectionObserver" in window)) {
     reveals.forEach(function (el) {
       el.classList.add("in");
-      animateTilesIn(el, true);
     });
   } else {
     var io = new IntersectionObserver(
@@ -322,7 +280,6 @@
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add("in");
-            animateTilesIn(entry.target, false);
             io.unobserve(entry.target);
           }
         });
@@ -331,9 +288,7 @@
     );
 
     reveals.forEach(function (el) {
-      if (el.classList.contains("in")) {
-        animateTilesIn(el, false);
-      } else {
+      if (!el.classList.contains("in")) {
         io.observe(el);
       }
     });
@@ -363,7 +318,6 @@
       var match =
         filter === "all" || tile.getAttribute("data-category") === filter;
       tile.classList.toggle("is-filtered-out", !match);
-      if (match) animateSkillTile(tile, prefersReducedMotion);
     });
 
     toolChips.forEach(function (chip) {
@@ -555,6 +509,119 @@
         "&body=" +
         encodeURIComponent(body);
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     Interactive 3D Pop-Out Project Carousel (projects.html)
+     ------------------------------------------------------------------------ */
+  var carouselStage = document.getElementById("projectCarousel");
+  if (carouselStage) {
+    var slides = Array.prototype.slice.call(
+      carouselStage.querySelectorAll(".showcase-slide")
+    );
+    var prevBtn = document.getElementById("carouselPrev");
+    var nextBtn = document.getElementById("carouselNext");
+    var dots = Array.prototype.slice.call(
+      document.querySelectorAll(".carousel-dot[data-slide-to]")
+    );
+    var total = slides.length;
+    var activeIndex = 0;
+
+    function getRelativePos(index) {
+      var diff = (index - activeIndex + total) % total;
+      if (diff === 0) return 0;
+      if (diff === 1) return 1;
+      return -1;
+    }
+
+    function renderCarousel() {
+      slides.forEach(function (slide, idx) {
+        var pos = getRelativePos(idx);
+        slide.setAttribute("data-pos", String(pos));
+        slide.setAttribute("aria-hidden", String(pos !== 0));
+      });
+      dots.forEach(function (dot, idx) {
+        var isActive = idx === activeIndex;
+        dot.classList.toggle("active", isActive);
+        dot.setAttribute("aria-selected", String(isActive));
+      });
+    }
+
+    function goToSlide(next) {
+      activeIndex = (next + total) % total;
+      renderCarousel();
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        goToSlide(activeIndex - 1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        goToSlide(activeIndex + 1);
+      });
+    }
+
+    dots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        var idx = parseInt(dot.getAttribute("data-slide-to") || "0", 10);
+        goToSlide(idx);
+      });
+    });
+
+    slides.forEach(function (slide, idx) {
+      slide.addEventListener("click", function (e) {
+        if (idx !== activeIndex) {
+          e.preventDefault();
+          e.stopPropagation();
+          goToSlide(idx);
+        }
+      });
+    });
+
+    // Drag / swipe support
+    var startX = null;
+    carouselStage.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("a, button")) return;
+      startX = e.clientX;
+      carouselStage.classList.add("is-dragging");
+    });
+
+    function endDrag(e) {
+      if (startX === null) return;
+      var deltaX = e.clientX - startX;
+      startX = null;
+      carouselStage.classList.remove("is-dragging");
+      if (deltaX > 50) {
+        goToSlide(activeIndex - 1);
+      } else if (deltaX < -50) {
+        goToSlide(activeIndex + 1);
+      }
+    }
+
+    carouselStage.addEventListener("pointerup", endDrag);
+    carouselStage.addEventListener("pointercancel", function () {
+      startX = null;
+      carouselStage.classList.remove("is-dragging");
+    });
+    carouselStage.addEventListener("pointerleave", function () {
+      startX = null;
+      carouselStage.classList.remove("is-dragging");
+    });
+
+    // Keyboard Left/Right navigation when carousel has focus
+    carouselStage.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goToSlide(activeIndex - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goToSlide(activeIndex + 1);
+      }
+    });
+
+    renderCarousel();
   }
 
   /* ------------------------------------------------------------------------
