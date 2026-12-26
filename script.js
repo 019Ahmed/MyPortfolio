@@ -1,26 +1,111 @@
 /* ==========================================================================
    Anis Ahmed — Portfolio Interactions
+   View Transition Theme Toggle, Scroll Progress, Skill Rings & Filters,
+   Tag Cloud Jump, Project Modal, Copy-Email Toast & Contact Mailto Composer
    ========================================================================== */
 
 (function () {
   "use strict";
 
+  var html = document.documentElement;
   var prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
   /* ------------------------------------------------------------------------
+     Toast Notification Helper
+     ------------------------------------------------------------------------ */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 2400);
+  }
+
+  /* ------------------------------------------------------------------------
+     Theme Toggle with Circular View Transition API (inspired by biplobsd.me)
+     ------------------------------------------------------------------------ */
+  var themeToggle = document.getElementById("themeToggle");
+  var themeColorMeta = document.getElementById("themeColorMeta");
+
+  function applyTheme(theme) {
+    html.setAttribute("data-theme", theme);
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute(
+        "content",
+        theme === "light" ? "#f6f9ff" : "#2a303c"
+      );
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(theme === "light"));
+    }
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch (e) {}
+  }
+
+  applyTheme(html.getAttribute("data-theme") === "light" ? "light" : "dark");
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function (event) {
+      var current = html.getAttribute("data-theme") === "light" ? "light" : "dark";
+      var next = current === "dark" ? "light" : "dark";
+
+      if (
+        prefersReducedMotion ||
+        typeof document.startViewTransition !== "function"
+      ) {
+        applyTheme(next);
+        return;
+      }
+
+      var rect = themeToggle.getBoundingClientRect();
+      var x = event.clientX || rect.left + rect.width / 2;
+      var y = event.clientY || rect.top + rect.height / 2;
+      var endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      var transition = document.startViewTransition(function () {
+        applyTheme(next);
+      });
+
+      transition.ready.then(function () {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              "circle(0px at " + x + "px " + y + "px)",
+              "circle(" + endRadius + "px at " + x + "px " + y + "px)",
+            ],
+          },
+          {
+            duration: 600,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Mobile Navigation Drawer
      ------------------------------------------------------------------------ */
-  var nav = document.getElementById("siteNav");
-  var navToggle = nav ? nav.querySelector(".nav-toggle") : null;
+  var navToggle = document.getElementById("navToggle");
+  var mobileDrawer = document.getElementById("mobileDrawer");
   var navBackdrop = document.getElementById("navBackdrop");
-  var html = document.documentElement;
 
   function setMenuOpen(open) {
-    if (!nav || !navToggle) return;
-    nav.setAttribute("data-open", String(open));
+    if (!navToggle || !mobileDrawer) return;
     navToggle.setAttribute("aria-expanded", String(open));
+    mobileDrawer.hidden = !open;
     if (navBackdrop) navBackdrop.classList.toggle("show", open);
     html.style.overflow = open ? "hidden" : "";
   }
@@ -31,7 +116,6 @@
       setMenuOpen(!isOpen);
     });
   }
-
   if (navBackdrop) {
     navBackdrop.addEventListener("click", function () {
       setMenuOpen(false);
@@ -39,27 +123,17 @@
   }
 
   /* ------------------------------------------------------------------------
-     Brand Tap Micro-interaction
-     ------------------------------------------------------------------------ */
-  var brand = document.querySelector(".brand");
-  if (brand && !prefersReducedMotion) {
-    brand.addEventListener("click", function () {
-      brand.classList.remove("brand-animate");
-      void brand.offsetWidth;
-      brand.classList.add("brand-animate");
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     Unified Smooth Anchor Scrolling & Mobile Close
+     Smooth Anchor Scrolling
      ------------------------------------------------------------------------ */
   document.addEventListener("click", function (e) {
     var link = e.target.closest('a[href^="#"]');
     if (!link) return;
     var hash = link.getAttribute("href");
     if (!hash || hash === "#") return;
-
-    var target = hash === "#home" ? document.getElementById("home") : document.querySelector(hash);
+    var target =
+      hash === "#home"
+        ? document.getElementById("home")
+        : document.querySelector(hash);
     if (!target) return;
 
     e.preventDefault();
@@ -83,54 +157,37 @@
   });
 
   /* ------------------------------------------------------------------------
-     Header Scroll State, Progress Bar, Back-to-Top & Scroll Spy
+     Header Scroll State, Progress Line, Back-to-Top & Multi-Page Active Nav
      ------------------------------------------------------------------------ */
   var header = document.getElementById("siteHeader");
   var progressBar = document.getElementById("scrollProgress");
   var backToTop = document.getElementById("backToTop");
-  var sections = Array.prototype.slice.call(
-    document.querySelectorAll("main section[id]")
-  );
+  var currentPage = document.body.getAttribute("data-page") || "home";
   var navLinks = Array.prototype.slice.call(
-    document.querySelectorAll(".nav-list a[href^='#']")
+    document.querySelectorAll(".nav-link[data-nav]")
   );
+
+  navLinks.forEach(function (a) {
+    var active = a.getAttribute("data-nav") === currentPage;
+    a.classList.toggle("active", active);
+    if (active) {
+      a.setAttribute("aria-current", "page");
+    } else {
+      a.removeAttribute("aria-current");
+    }
+  });
 
   var ticking = false;
   function updateScrollUI() {
     var scrollY = window.scrollY || window.pageYOffset;
-    var docHeight =
-      document.documentElement.scrollHeight - window.innerHeight;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
 
-    if (header) {
-      header.classList.toggle("scrolled", scrollY > 16);
-    }
-
+    if (header) header.classList.toggle("scrolled", scrollY > 12);
     if (progressBar && docHeight > 0) {
       var pct = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
       progressBar.style.width = pct.toFixed(2) + "%";
     }
-
-    if (backToTop) {
-      backToTop.classList.toggle("show", scrollY > 360);
-    }
-
-    // Active section highlight
-    var offset = scrollY + 160;
-    var currentId = sections.length ? sections[0].id : "";
-    for (var i = 0; i < sections.length; i++) {
-      if (sections[i].offsetTop <= offset) {
-        currentId = sections[i].id;
-      }
-    }
-    // Ensure last section activates at the very bottom
-    if (docHeight > 0 && scrollY >= docHeight - 20 && sections.length) {
-      currentId = sections[sections.length - 1].id;
-    }
-
-    navLinks.forEach(function (a) {
-      var href = a.getAttribute("href");
-      a.classList.toggle("active", href === "#" + currentId);
-    });
+    if (backToTop) backToTop.classList.toggle("show", scrollY > 320);
 
     ticking = false;
   }
@@ -159,14 +216,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     Rotating Typewriter Role
+     Typewriter Role Subtitle
      ------------------------------------------------------------------------ */
   var typeEl = document.getElementById("typewrite");
   if (typeEl && !prefersReducedMotion) {
     var texts = [];
     try {
       texts = JSON.parse(typeEl.getAttribute("data-texts") || "[]");
-    } catch (err) {
+    } catch (e) {
       texts = [];
     }
 
@@ -177,22 +234,17 @@
 
       function stepType() {
         var current = texts[wordIndex];
-        if (isDeleting) {
-          charIndex--;
-          typeEl.textContent = current.slice(0, charIndex);
-        } else {
-          charIndex++;
-          typeEl.textContent = current.slice(0, charIndex);
-        }
+        charIndex += isDeleting ? -1 : 1;
+        typeEl.textContent = current.slice(0, charIndex);
 
-        var delay = isDeleting ? 42 : 78;
+        var delay = isDeleting ? 40 : 75;
         if (!isDeleting && charIndex === current.length) {
-          delay = 2000;
+          delay = 2100;
           isDeleting = true;
         } else if (isDeleting && charIndex === 0) {
           isDeleting = false;
           wordIndex = (wordIndex + 1) % texts.length;
-          delay = 360;
+          delay = 340;
         }
         setTimeout(stepType, delay);
       }
@@ -205,27 +257,27 @@
   }
 
   /* ------------------------------------------------------------------------
-     Scroll Reveal & Radial Skill Ring Animation
+     Scroll Reveal & Animated Skill Tile Rings
      ------------------------------------------------------------------------ */
   var reveals = document.querySelectorAll(".reveal");
-  var RING_CIRCUMFERENCE = 2 * Math.PI * 46; // r="46" => ~289.03
+  var RING_CIRCUMFERENCE = 2 * Math.PI * 42; // r="42" => ~263.89
 
-  function animateDial(card, instant) {
-    if (card.getAttribute("data-animated") === "true") return;
-    card.setAttribute("data-animated", "true");
+  function animateSkillTile(tile, instant) {
+    if (tile.getAttribute("data-animated") === "true") return;
+    tile.setAttribute("data-animated", "true");
 
-    var percent = parseFloat(card.getAttribute("data-percent") || "0");
-    var arc = card.querySelector(".dial-progress");
-    var valueEl = card.querySelector(".dial-value");
-    var targetOffset = RING_CIRCUMFERENCE * (1 - percent / 100);
+    var percent = parseFloat(tile.getAttribute("data-percent") || "0");
+    var arc = tile.querySelector(".dial-progress");
+    var valueEl = tile.querySelector(".dial-value");
+    var offset = RING_CIRCUMFERENCE * (1 - percent / 100);
 
     if (arc) {
       arc.style.strokeDasharray = String(RING_CIRCUMFERENCE);
       if (instant) {
-        arc.style.strokeDashoffset = String(targetOffset);
+        arc.style.strokeDashoffset = String(offset);
       } else {
         requestAnimationFrame(function () {
-          arc.style.strokeDashoffset = String(targetOffset);
+          arc.style.strokeDashoffset = String(offset);
         });
       }
     }
@@ -236,7 +288,7 @@
         return;
       }
       var start = performance.now();
-      var duration = 950;
+      var duration = 900;
       function tickNumber(now) {
         var t = Math.min(1, (now - start) / duration);
         var eased = 1 - Math.pow(1 - t, 3);
@@ -247,15 +299,14 @@
     }
   }
 
-  function animateDialsIn(scope, instant) {
-    var cards = scope.querySelectorAll(".skill-dial-card");
-    cards.forEach(function (card, idx) {
+  function animateTilesIn(scope, instant) {
+    scope.querySelectorAll(".skill-tile").forEach(function (tile, idx) {
       if (instant) {
-        animateDial(card, true);
+        animateSkillTile(tile, true);
       } else {
         setTimeout(function () {
-          animateDial(card, false);
-        }, idx * 80);
+          animateSkillTile(tile, false);
+        }, idx * 70);
       }
     });
   }
@@ -263,71 +314,100 @@
   if (prefersReducedMotion || !("IntersectionObserver" in window)) {
     reveals.forEach(function (el) {
       el.classList.add("in");
-      animateDialsIn(el, true);
+      animateTilesIn(el, true);
     });
   } else {
-    var observer = new IntersectionObserver(
+    var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add("in");
-            animateDialsIn(entry.target, false);
-            observer.unobserve(entry.target);
+            animateTilesIn(entry.target, false);
+            io.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
     );
 
     reveals.forEach(function (el) {
       if (el.classList.contains("in")) {
-        animateDialsIn(el, false);
+        animateTilesIn(el, false);
       } else {
-        observer.observe(el);
+        io.observe(el);
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     Skill Category Filter Tabs
+     Skill Filters & Sidebar Tag Cloud Jump
      ------------------------------------------------------------------------ */
   var filterButtons = Array.prototype.slice.call(
     document.querySelectorAll(".filter-pill[data-filter]")
   );
-  var dialCards = Array.prototype.slice.call(
-    document.querySelectorAll(".skill-dial-card[data-category]")
+  var skillTiles = Array.prototype.slice.call(
+    document.querySelectorAll(".skill-tile[data-category]")
   );
-  var toolPills = Array.prototype.slice.call(
-    document.querySelectorAll(".tool-pill[data-category]")
+  var toolChips = Array.prototype.slice.call(
+    document.querySelectorAll(".tool-chip[data-category]")
   );
 
-  if (filterButtons.length) {
+  function setSkillFilter(filter) {
     filterButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var filter = btn.getAttribute("data-filter") || "all";
-
-        filterButtons.forEach(function (b) {
-          var active = b === btn;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
-
-        dialCards.forEach(function (card) {
-          var cat = card.getAttribute("data-category");
-          var match = filter === "all" || cat === filter;
-          card.classList.toggle("is-filtered-out", !match);
-          if (match) animateDial(card, prefersReducedMotion);
-        });
-
-        toolPills.forEach(function (pill) {
-          var cat = pill.getAttribute("data-category");
-          var isAll = filter === "all";
-          var match = cat === filter;
-          pill.classList.toggle("is-dimmed", !isAll && !match);
-          pill.classList.toggle("is-highlighted", !isAll && match);
-        });
-      });
+      var active = btn.getAttribute("data-filter") === filter;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
     });
+
+    skillTiles.forEach(function (tile) {
+      var match =
+        filter === "all" || tile.getAttribute("data-category") === filter;
+      tile.classList.toggle("is-filtered-out", !match);
+      if (match) animateSkillTile(tile, prefersReducedMotion);
+    });
+
+    toolChips.forEach(function (chip) {
+      var match = chip.getAttribute("data-category") === filter;
+      chip.classList.toggle("is-dimmed", filter !== "all" && !match);
+      chip.classList.toggle("is-highlighted", filter !== "all" && match);
+    });
+  }
+
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setSkillFilter(btn.getAttribute("data-filter") || "all");
+    });
+  });
+
+  document.querySelectorAll("[data-jump-filter]").forEach(function (tagBtn) {
+    tagBtn.addEventListener("click", function () {
+      var cat = tagBtn.getAttribute("data-jump-filter") || "all";
+      var skillsSection = document.getElementById("skills");
+      if (skillsSection) {
+        setSkillFilter(cat);
+        skillsSection.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          block: "start",
+        });
+      } else {
+        window.location.href =
+          cat === "all"
+            ? "skills.html"
+            : "skills.html?filter=" + encodeURIComponent(cat);
+      }
+    });
+  });
+
+  // Apply ?filter= query parameter on skills.html
+  if (filterButtons.length && typeof URLSearchParams === "function") {
+    var params = new URLSearchParams(window.location.search);
+    var requestedFilter = params.get("filter");
+    if (
+      requestedFilter &&
+      ["all", "programming", "web", "data"].indexOf(requestedFilter) !== -1
+    ) {
+      setSkillFilter(requestedFilter);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -365,12 +445,11 @@
     });
   }
 
-  // Global Escape handler for drawer and modal
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       if (modal && !modal.hidden) {
         closeModal();
-      } else if (nav && nav.getAttribute("data-open") === "true") {
+      } else if (mobileDrawer && !mobileDrawer.hidden) {
         setMenuOpen(false);
         if (navToggle) navToggle.focus();
       }
@@ -378,7 +457,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     Copy Email Button
+     Copy Email with Toast Feedback
      ------------------------------------------------------------------------ */
   var copyBtn = document.getElementById("copyEmail");
   if (copyBtn) {
@@ -388,12 +467,13 @@
       if (!value) return;
 
       function markCopied() {
-        copyBtn.textContent = "Copied!";
         copyBtn.classList.add("copied");
+        copyBtn.setAttribute("data-tooltip", "Copied!");
+        showToast("Email copied to clipboard");
         clearTimeout(resetTimer);
         resetTimer = setTimeout(function () {
-          copyBtn.textContent = "Copy";
           copyBtn.classList.remove("copied");
+          copyBtn.setAttribute("data-tooltip", "Copy email");
         }, 2000);
       }
 
@@ -421,9 +501,7 @@
     try {
       document.execCommand("copy");
       onDone();
-    } catch (err) {
-      // Ignore silently if blocked
-    }
+    } catch (e) {}
     document.body.removeChild(temp);
   }
 
@@ -452,8 +530,7 @@
         return;
       }
 
-      var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if (!emailValid) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         statusEl.textContent = "Please enter a valid email address.";
         statusEl.classList.add("error");
         return;
@@ -467,17 +544,16 @@
         "\n" +
         email;
 
-      var mailtoUrl =
+      statusEl.textContent =
+        "Opening your email app with your message to Anis…";
+      statusEl.classList.add("success");
+      showToast("Opening email composer…");
+
+      window.location.href =
         "mailto:dmr.anisahmed@gmail.com?subject=" +
         encodeURIComponent(subject) +
         "&body=" +
         encodeURIComponent(body);
-
-      statusEl.textContent =
-        "Opening your email app with your message to Anis…";
-      statusEl.classList.add("success");
-
-      window.location.href = mailtoUrl;
     });
   }
 
@@ -487,145 +563,5 @@
   var yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
-  }
-
-  /* ------------------------------------------------------------------------
-     Subtle Ambient Background Canvas (Warm Soft Orbs)
-     ------------------------------------------------------------------------ */
-  var canvas = document.getElementById("bg-canvas");
-  if (canvas && !prefersReducedMotion && canvas.getContext) {
-    var ctx = canvas.getContext("2d");
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    var width = 0;
-    var height = 0;
-    var rafId = null;
-
-    var palette = [
-      "rgba(254, 127, 45, 0.085)",
-      "rgba(255, 160, 88, 0.06)",
-      "rgba(74, 47, 42, 0.35)",
-      "rgba(254, 127, 45, 0.05)",
-    ];
-
-    var orbs = [];
-
-    function resize() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = width + "px";
-      canvas.style.height = height + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function initOrbs() {
-      orbs.length = 0;
-      var count = width < 768 ? 4 : 6;
-      for (var i = 0; i < count; i++) {
-        orbs.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: 140 + Math.random() * 180,
-          vx: (Math.random() - 0.5) * 0.28,
-          vy: (Math.random() - 0.5) * 0.28,
-          color: palette[i % palette.length],
-        });
-      }
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-      for (var i = 0; i < orbs.length; i++) {
-        var o = orbs[i];
-        o.x += o.vx;
-        o.y += o.vy;
-        if (o.x < -o.r) o.x = width + o.r;
-        if (o.x > width + o.r) o.x = -o.r;
-        if (o.y < -o.r) o.y = height + o.r;
-        if (o.y > height + o.r) o.y = -o.r;
-
-        var g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
-        g.addColorStop(0, o.color);
-        g.addColorStop(1, "rgba(255, 251, 245, 0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      rafId = requestAnimationFrame(draw);
-    }
-
-    function startCanvas() {
-      if (!rafId && !document.hidden) {
-        rafId = requestAnimationFrame(draw);
-      }
-    }
-
-    function stopCanvas() {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    }
-
-    resize();
-    initOrbs();
-    startCanvas();
-
-    window.addEventListener("resize", resize, { passive: true });
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) {
-        stopCanvas();
-      } else {
-        startCanvas();
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     Subtle Cursor Glow (Desktop Fine Pointer Only)
-     ------------------------------------------------------------------------ */
-  var glow = document.getElementById("cursorGlow");
-  var finePointer = window.matchMedia("(pointer: fine)").matches;
-
-  if (glow && finePointer && !prefersReducedMotion) {
-    var gx = 0;
-    var gy = 0;
-    var tx = 0;
-    var ty = 0;
-    var glowRaf = null;
-
-    function animateGlow() {
-      gx += (tx - gx) * 0.14;
-      gy += (ty - gy) * 0.14;
-      glow.style.transform = "translate3d(" + gx + "px, " + gy + "px, 0)";
-      if (Math.abs(tx - gx) > 0.3 || Math.abs(ty - gy) > 0.3) {
-        glowRaf = requestAnimationFrame(animateGlow);
-      } else {
-        glowRaf = null;
-      }
-    }
-
-    window.addEventListener(
-      "mousemove",
-      function (e) {
-        tx = e.clientX;
-        ty = e.clientY;
-        glow.classList.add("visible");
-        if (!glowRaf) {
-          glowRaf = requestAnimationFrame(animateGlow);
-        }
-      },
-      { passive: true }
-    );
-
-    document.addEventListener("mouseleave", function () {
-      glow.classList.remove("visible");
-      if (glowRaf) {
-        cancelAnimationFrame(glowRaf);
-        glowRaf = null;
-      }
-    });
   }
 })();
