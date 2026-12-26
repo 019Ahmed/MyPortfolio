@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Anis Ahmed — Portfolio Interactions
-   View Transition Theme Toggle, Scroll Progress, Skill Rings & Filters,
-   Tag Cloud Jump, Project Modal, Copy-Email Toast & Contact Mailto Composer
-   ========================================================================== */
+  Anis Ahmed — Portfolio Interactions
+  View Transition Theme Toggle, Scroll Progress, Skill Rings & Filters,
+  Tag Cloud Jump, Project Modal, Copy-Email Toast & Contact Mailto Composer
+  ========================================================================== */
 
 (function () {
   "use strict";
@@ -39,7 +39,7 @@
     if (themeColorMeta) {
       themeColorMeta.setAttribute(
         "content",
-        theme === "light" ? "#f6f9ff" : "#2a303c"
+        theme === "light" ? "#0d9da4" : "#2a303c"
       );
     }
     if (themeToggle) {
@@ -47,7 +47,7 @@
     }
     try {
       localStorage.setItem("portfolio-theme", theme);
-    } catch (e) {}
+    } catch (e) { }
   }
 
   applyTheme(html.getAttribute("data-theme") === "light" ? "light" : "dark");
@@ -480,7 +480,7 @@
     try {
       document.execCommand("copy");
       onDone();
-    } catch (e) {}
+    } catch (e) { }
     document.body.removeChild(temp);
   }
 
