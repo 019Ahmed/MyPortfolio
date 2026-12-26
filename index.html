@@ -3,336 +3,1253 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#FFF7ED" />
+    <meta name="theme-color" content="#3E2723" />
     <meta
       name="description"
-      content="Portfolio of Anis Ahmed — Java Developer | Fresher Learner"
+      content="Portfolio of Anis Ahmed — BCA graduate and Java developer from Dumraon, Bihar, focused on Java, MySQL, Python, and clean web development."
     />
-    <title>Anis Ahmed — Portfolio</title>
+    <meta name="author" content="Anis Ahmed" />
+    <meta property="og:title" content="Anis Ahmed — Java Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="BCA graduate and Java developer passionate about software development, databases, and continuous learning."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Anis Ahmed — Java Developer Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Explore projects, skills, education, and ways to connect with Anis Ahmed."
+    />
+    <title>Anis Ahmed — Java Developer &amp; BCA Graduate</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FE7F2D'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%233E2723' font-family='Arial,sans-serif' font-size='34' font-weight='700'%3EA%3C/text%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&family=Montserrat:wght@400;500;600;700&family=Kode+Mono:wght@400;500;600;700&family=Share+Tech&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div id="cursorGlow" aria-hidden="true"></div>
 
-    <header class="site-header" role="banner">
-      <nav class="site-nav" aria-label="Primary">
-        <button
-          class="nav-toggle"
-          aria-expanded="false"
-          aria-controls="nav-list"
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+      <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="Anis Ahmed — Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="12" fill="currentColor" />
+              <path
+                d="M13.2 28.5L18.4 11.5H21.6L26.8 28.5H23.6L22.4 24.3H17.6L16.4 28.5H13.2ZM18.4 21.7H21.6L20 16.2L18.4 21.7Z"
+                fill="#3E2723"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">Anis Ahmed</span>
+        </a>
+
+        <nav class="site-nav" id="siteNav" aria-label="Primary">
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-list"
+            aria-label="Toggle navigation menu"
+          >
+            <svg
+              class="icon-menu"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+            <svg
+              class="icon-close"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+
+          <ul id="nav-list" class="nav-list">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li class="nav-resume-mobile">
+              <a
+                class="btn primary full"
+                href="media/Anis_Ahmed_Resume.pdf"
+                download
+              >
+                Download Resume
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <a
+          class="btn-nav-cta"
+          href="media/Anis_Ahmed_Resume.pdf"
+          download
+          aria-label="Download Resume PDF"
         >
-          <span class="hamburger">☰</span>
-          <span class="close">✕</span>
-        </button>
-        <ul id="nav-list">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <a class="brand" href="#home" aria-label="Go to home"
-        ><img class="brand-img" src="media/myicon.jpg" alt="Site logo"
-      /></a>
+          <span>Resume</span>
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </a>
+      </div>
     </header>
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
-    <main id="home" class="hero" role="main">
-      <div class="hero-content reveal">
-        <div class="hero-text">
-          <p class="eyebrow">Hello, I’m</p>
-          <h1 class="name">Anis Ahmed</h1>
-          <p class="role">
-            <span
-              id="typewrite"
-              data-texts='["Java Developer | Fresher Learner"]'
-            ></span>
-          </p>
-          <p class="tagline">
-            I craft reliable, efficient solutions and keep learning every day.
-          </p>
-          <div class="actions">
-            <a
-              class="btn primary"
-              href="media/Anis_Ahmed_Resume.pdf"
-              id="downloadResume"
-              download
-              >Download Resume</a
-            >
-            <a class="btn ghost" href="#projects">View Projects</a>
-          </div>
-          <div class="social">
-            <a
-              href="https://github.com/Anny100"
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="GitHub"
-              >GitHub</a
-            >
-            <a
-              href="https://leetcode.com/u/24_ahmed/"
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="LeetCode"
-              >LeetCode</a
-            >
-          </div>
-        </div>
-        <div class="hero-photo">
-          <div class="photo-wrap">
-            <img
-              src="media/profile.jpg"
-              alt="Portrait of Anis Ahmed"
-              loading="eager"
-            />
-            <a
-              class="linkedin-badge"
-              href="https://www.linkedin.com/in/anis-ahmed-b023b2383/"
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="Open LinkedIn profile"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  fill="#ffffff"
-                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.036-1.852-3.036-1.853 0-2.136 1.447-2.136 2.943v5.662H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.852 3.37-1.852 3.602 0 4.268 2.371 4.268 5.455v6.288zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM6.999 20.452H3.671V9H7v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <section id="about" class="section">
-      <div class="container reveal">
-        <h2>About Me</h2>
-        <p>
-          I am a fresher Java developer with strong fundamentals in programming.
-          I enjoy learning new technologies, solving problems, and building
-          efficient solutions. With good communication skills, a passion for
-          continuous learning, and being an avid book reader, I strive to grow
-          as a developer and contribute effectively to team projects.
-        </p>
-        <div class="about-highlights">
-          <div class="highlight">
-            <h3 class="highlight-title">BCA</h3>
-            <p class="highlight-sub">Graduate</p>
-          </div>
-          <div class="highlight">
-            <h3 class="highlight-title">JAVA</h3>
-            <p class="highlight-sub">Focused Developer</p>
-          </div>
-          <div class="highlight">
-            <h3 class="highlight-title">OPEN</h3>
-            <p class="highlight-sub">to Internships & Jobs</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="section alt">
-      <div class="container reveal">
-        <h2>Skills</h2>
-        <div class="skills-grid">
-          <div class="skill">
-            <div class="skill-header"><span>HTML</span></div>
-            <div class="bar"><div style="--w: 80%"></div></div>
-          </div>
-          <div class="skill">
-            <div class="skill-header"><span>CSS</span></div>
-            <div class="bar"><div style="--w: 68%"></div></div>
-          </div>
-          <div class="skill">
-            <div class="skill-header"><span>C</span></div>
-            <div class="bar"><div style="--w: 85%"></div></div>
-          </div>
-          <div class="skill">
-            <div class="skill-header"><span>JavaScript</span></div>
-            <div class="bar"><div style="--w: 65%"></div></div>
-          </div>
-          <div class="skill">
-            <div class="skill-header"><span>Java</span></div>
-            <div class="bar"><div style="--w: 60%"></div></div>
-          </div>
-          <div class="skill">
-            <div class="skill-header"><span>MySQL</span></div>
-            <div class="bar"><div style="--w: 80%"></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="container reveal">
-        <h2>Projects</h2>
-        <div class="projects-grid">
-          <article class="card">
-            <img
-              src="https://picsum.photos/seed/p1/600/400"
-              alt="Project 1 preview"
-            />
-            <div class="card-body">
-              <h3>Project One</h3>
-              <p>
-                Short description of the project. Highlight tech stack and your
-                role.
-              </p>
-              <a
-                class="btn small"
-                href="https://github.com/Anny100"
-                target="_blank"
-                rel="noreferrer noopener"
-                >GitHub</a
-              >
+    <main id="main-content">
+      <!-- Hero -->
+      <section id="home" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-text reveal in">
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Open to internships &amp; entry-level roles</span>
             </div>
-          </article>
-          <article class="card">
-            <img
-              src="https://picsum.photos/seed/p2/600/400"
-              alt="Project 2 preview"
-            />
-            <div class="card-body">
-              <h3>Project Two</h3>
-              <p>
-                Short description of the project. Highlight tech stack and your
-                role.
-              </p>
-              <a
-                class="btn small"
-                href="https://github.com/Anny100"
-                target="_blank"
-                rel="noreferrer noopener"
-                >GitHub</a
-              >
-            </div>
-          </article>
-          <article class="card">
-            <img
-              src="https://picsum.photos/seed/p3/600/400"
-              alt="Project 3 preview"
-            />
-            <div class="card-body">
-              <h3>Project Three</h3>
-              <p>
-                Short description of the project. Highlight tech stack and your
-                role.
-              </p>
-              <a
-                class="btn small"
-                href="https://github.com/Anny100"
-                target="_blank"
-                rel="noreferrer noopener"
-                >GitHub</a
-              >
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section id="contact" class="section alt">
-      <div class="container reveal">
-        <h2>Contact</h2>
-        <div class="contact-wrap">
-          <ul class="contact-list">
-            <li>
-              <a href="mailto:dmr.anisahmed@gmail.com"
-                >✉️ dmr.anisahmed@gmail.com</a
+            <p class="eyebrow">Hello, I’m</p>
+            <h1 class="hero-title">
+              Anis <span class="accent-text">Ahmed</span>
+            </h1>
+
+            <p class="hero-role" aria-live="polite">
+              <span class="role-prefix" aria-hidden="true">&gt;_</span>
+              <span
+                id="typewrite"
+                data-texts='["Java Developer","BCA Graduate (2025)","Database & Web Learner","Problem Solver"]'
+                >Java Developer</span
               >
-            </li>
-            <li><a href="tel:+918340246854">📞 8340246854</a></li>
-            <li>
+              <span class="cursor" aria-hidden="true"></span>
+            </p>
+
+            <p class="hero-tagline">
+              I build reliable, well-structured software with strong
+              fundamentals in Java, MySQL, and web technologies—driven by
+              curiosity and continuous learning.
+            </p>
+
+            <div class="hero-actions">
               <a
+                class="btn primary"
+                href="media/Anis_Ahmed_Resume.pdf"
+                id="downloadResume"
+                download
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Download Resume</span>
+              </a>
+              <a class="btn secondary" href="#projects">
+                <span>View Projects</span>
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="social-row" aria-label="Social profiles">
+              <a
+                class="social-pill"
                 href="https://github.com/Anny100"
                 target="_blank"
                 rel="noreferrer noopener"
-                >GitHub</a
               >
-            </li>
-            <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.52 11.52 0 0 1 3.003-.404c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"
+                  />
+                </svg>
+                <span>GitHub</span>
+              </a>
               <a
-                href="https://www.linkedin.com/in/iqbal-azam-74247b297"
+                class="social-pill"
+                href="https://www.linkedin.com/in/anis-ahmed-b023b2383/"
                 target="_blank"
                 rel="noreferrer noopener"
-                >LinkedIn</a
               >
-            </li>
-            <li>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.036-1.852-3.036-1.853 0-2.136 1.447-2.136 2.943v5.662H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.852 3.37-1.852 3.602 0 4.268 2.371 4.268 5.455v6.288zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM6.999 20.452H3.671V9H7v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
               <a
+                class="social-pill"
                 href="https://leetcode.com/u/24_ahmed/"
                 target="_blank"
                 rel="noreferrer noopener"
-                >LeetCode</a
               >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+                <span>LeetCode</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-media reveal in">
+            <div class="portrait-stage">
+              <div class="portrait-accent-card" aria-hidden="true"></div>
+              <div class="portrait-frame">
+                <img
+                  src="media/profile-fit.jpg"
+                  alt="Portrait of Anis Ahmed"
+                  width="420"
+                  height="420"
+                  loading="eager"
+                />
+              </div>
+              <div class="float-chip chip-location">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Dumraon, Bihar</span>
+              </div>
+              <div class="float-chip chip-stack">
+                <span class="chip-mono">JAVA · MYSQL</span>
+                <span class="chip-sub">BCA ’25</span>
+              </div>
+              <a
+                class="linkedin-fab"
+                href="https://www.linkedin.com/in/anis-ahmed-b023b2383/"
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label="Connect with Anis Ahmed on LinkedIn"
+                title="Connect on LinkedIn"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.036-1.852-3.036-1.853 0-2.136 1.447-2.136 2.943v5.662H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.852 3.37-1.852 3.602 0 4.268 2.371 4.268 5.455v6.288zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM6.999 20.452H3.671V9H7v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="section">
+        <div class="container reveal">
+          <div class="section-head">
+            <span class="section-kicker">01 / About</span>
+            <h2 class="section-title">Grounded fundamentals, curious mind.</h2>
+          </div>
+
+          <div class="about-layout">
+            <div class="about-copy">
+              <p class="lead">
+                I’m a detail-oriented BCA graduate (2025) from D.K. College,
+                Dumraon, with strong foundations in Java, Python, C, and core
+                web development.
+              </p>
+              <p>
+                I enjoy turning everyday problems into clean, practical software—especially
+                applications backed by solid database design in MySQL. Whether
+                it’s writing CRUD workflows in Java Swing or sharpening logic on
+                LeetCode, I focus on learning deeply and communicating clearly.
+              </p>
+              <p>
+                Outside of code, I’m an avid book reader who loves exploring new
+                technologies and playing badminton and cricket. I’m actively
+                seeking an entry-level role or internship where I can contribute
+                reliably and grow alongside an engineering team.
+              </p>
+            </div>
+
+            <div class="about-cards">
+              <div class="info-card">
+                <span class="info-label">Degree</span>
+                <strong class="info-value">BCA Graduate</strong>
+                <span class="info-meta">D.K. College · 2025</span>
+              </div>
+              <div class="info-card">
+                <span class="info-label">Primary Focus</span>
+                <strong class="info-value">Java &amp; MySQL</strong>
+                <span class="info-meta">OOP · JDBC · Swing</span>
+              </div>
+              <div class="info-card">
+                <span class="info-label">Languages</span>
+                <strong class="info-value">Trilingual</strong>
+                <span class="info-meta">English · Hindi · Urdu</span>
+              </div>
+              <div class="info-card accent-card">
+                <span class="info-label">Availability</span>
+                <strong class="info-value">Open Now</strong>
+                <span class="info-meta">Internships &amp; Full-time</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="section section-alt">
+        <div class="container reveal">
+          <div class="section-head skills-head">
+            <div>
+              <span class="section-kicker">02 / Skills</span>
+              <h2 class="section-title">Tools &amp; technologies I work with.</h2>
+            </div>
+
+            <div
+              class="skill-filters"
+              role="tablist"
+              aria-label="Filter skills by category"
+            >
+              <button
+                type="button"
+                class="filter-pill active"
+                role="tab"
+                aria-selected="true"
+                data-filter="all"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="filter-pill"
+                role="tab"
+                aria-selected="false"
+                data-filter="programming"
+              >
+                Programming
+              </button>
+              <button
+                type="button"
+                class="filter-pill"
+                role="tab"
+                aria-selected="false"
+                data-filter="web"
+              >
+                Web
+              </button>
+              <button
+                type="button"
+                class="filter-pill"
+                role="tab"
+                aria-selected="false"
+                data-filter="data"
+              >
+                Database &amp; Tools
+              </button>
+            </div>
+          </div>
+
+          <!-- Shared SVG gradient definition for radial rings -->
+          <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FE7F2D" />
+                <stop offset="55%" stop-color="#FF9B54" />
+                <stop offset="100%" stop-color="#FFC07A" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <div class="radial-skills-grid" id="skillsGrid">
+            <article class="skill-dial-card" data-category="programming" data-percent="85">
+              <div class="dial-wrap" aria-hidden="true">
+                <svg class="dial-svg" viewBox="0 0 120 120">
+                  <circle class="dial-ticks" cx="60" cy="60" r="54" />
+                  <circle class="dial-track" cx="60" cy="60" r="46" />
+                  <circle class="dial-progress" cx="60" cy="60" r="46" />
+                </svg>
+                <div class="dial-center">
+                  <span class="dial-value" data-target="85">85</span><span class="dial-unit">%</span>
+                </div>
+              </div>
+              <div class="dial-meta">
+                <div class="dial-title-row">
+                  <h3>C</h3>
+                  <span class="tier-badge tier-strong">Strong</span>
+                </div>
+                <p>Core logic &amp; programming fundamentals</p>
+              </div>
+            </article>
+
+            <article class="skill-dial-card" data-category="data" data-percent="80">
+              <div class="dial-wrap" aria-hidden="true">
+                <svg class="dial-svg" viewBox="0 0 120 120">
+                  <circle class="dial-ticks" cx="60" cy="60" r="54" />
+                  <circle class="dial-track" cx="60" cy="60" r="46" />
+                  <circle class="dial-progress" cx="60" cy="60" r="46" />
+                </svg>
+                <div class="dial-center">
+                  <span class="dial-value" data-target="80">80</span><span class="dial-unit">%</span>
+                </div>
+              </div>
+              <div class="dial-meta">
+                <div class="dial-title-row">
+                  <h3>MySQL</h3>
+                  <span class="tier-badge tier-strong">Strong</span>
+                </div>
+                <p>Relational schemas &amp; CRUD queries</p>
+              </div>
+            </article>
+
+            <article class="skill-dial-card" data-category="web" data-percent="80">
+              <div class="dial-wrap" aria-hidden="true">
+                <svg class="dial-svg" viewBox="0 0 120 120">
+                  <circle class="dial-ticks" cx="60" cy="60" r="54" />
+                  <circle class="dial-track" cx="60" cy="60" r="46" />
+                  <circle class="dial-progress" cx="60" cy="60" r="46" />
+                </svg>
+                <div class="dial-center">
+                  <span class="dial-value" data-target="80">80</span><span class="dial-unit">%</span>
+                </div>
+              </div>
+              <div class="dial-meta">
+                <div class="dial-title-row">
+                  <h3>HTML</h3>
+                  <span class="tier-badge tier-strong">Strong</span>
+                </div>
+                <p>Semantic, accessible page structure</p>
+              </div>
+            </article>
+
+            <article class="skill-dial-card" data-category="web" data-percent="68">
+              <div class="dial-wrap" aria-hidden="true">
+                <svg class="dial-svg" viewBox="0 0 120 120">
+                  <circle class="dial-ticks" cx="60" cy="60" r="54" />
+                  <circle class="dial-track" cx="60" cy="60" r="46" />
+                  <circle class="dial-progress" cx="60" cy="60" r="46" />
+                </svg>
+                <div class="dial-center">
+                  <span class="dial-value" data-target="68">68</span><span class="dial-unit">%</span>
+                </div>
+              </div>
+              <div class="dial-meta">
+                <div class="dial-title-row">
+                  <h3>CSS</h3>
+                  <span class="tier-badge tier-solid">Solid</span>
+                </div>
+                <p>Responsive layouts &amp; custom styling</p>
+              </div>
+            </article>
+
+            <article class="skill-dial-card" data-category="web" data-percent="65">
+              <div class="dial-wrap" aria-hidden="true">
+                <svg class="dial-svg" viewBox="0 0 120 120">
+                  <circle class="dial-ticks" cx="60" cy="60" r="54" />
+                  <circle class="dial-track" cx="60" cy="60" r="46" />
+                  <circle class="dial-progress" cx="60" cy="60" r="46" />
+                </svg>
+                <div class="dial-center">
+                  <span class="dial-value" data-target="65">65</span><span class="dial-unit">%</span>
+                </div>
+              </div>
+              <div class="dial-meta">
+                <div class="dial-title-row">
+                  <h3>JavaScript</h3>
+                  <span class="tier-badge tier-solid">Solid</span>
+                </div>
+                <p>Interactive UI &amp; DOM scripting</p>
+              </div>
+            </article>
+
+            <article class="skill-dial-card" data-category="programming" data-percent="60">
+              <div class="dial-wrap" aria-hidden="true">
+                <svg class="dial-svg" viewBox="0 0 120 120">
+                  <circle class="dial-ticks" cx="60" cy="60" r="54" />
+                  <circle class="dial-track" cx="60" cy="60" r="46" />
+                  <circle class="dial-progress" cx="60" cy="60" r="46" />
+                </svg>
+                <div class="dial-center">
+                  <span class="dial-value" data-target="60">60</span><span class="dial-unit">%</span>
+                </div>
+              </div>
+              <div class="dial-meta">
+                <div class="dial-title-row">
+                  <h3>Java</h3>
+                  <span class="tier-badge tier-growing">Growing</span>
+                </div>
+                <p>OOP, Swing GUI &amp; JDBC integration</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="toolbox-panel">
+            <div class="toolbox-label">
+              <span class="info-label">Also in my toolkit</span>
+              <span class="toolbox-sub">Frameworks, concepts &amp; daily tools</span>
+            </div>
+            <div class="toolbox-chips" id="toolboxChips">
+              <span class="tool-pill" data-category="programming">
+                <span class="tool-dot" aria-hidden="true"></span>Python
+              </span>
+              <span class="tool-pill" data-category="programming">
+                <span class="tool-dot" aria-hidden="true"></span>OOP
+              </span>
+              <span class="tool-pill" data-category="programming">
+                <span class="tool-dot" aria-hidden="true"></span>Java Swing
+              </span>
+              <span class="tool-pill" data-category="programming">
+                <span class="tool-dot" aria-hidden="true"></span>JDBC
+              </span>
+              <span class="tool-pill" data-category="data">
+                <span class="tool-dot" aria-hidden="true"></span>CRUD Design
+              </span>
+              <span class="tool-pill" data-category="data">
+                <span class="tool-dot" aria-hidden="true"></span>GitHub
+              </span>
+              <span class="tool-pill" data-category="data">
+                <span class="tool-dot" aria-hidden="true"></span>VS Code
+              </span>
+              <span class="tool-pill" data-category="data">
+                <span class="tool-dot" aria-hidden="true"></span>MS Office
+              </span>
+              <span class="tool-pill" data-category="web">
+                <span class="tool-dot" aria-hidden="true"></span>Responsive UI
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="section">
+        <div class="container reveal">
+          <div class="section-head">
+            <span class="section-kicker">03 / Projects</span>
+            <h2 class="section-title">Selected work &amp; experiments.</h2>
+          </div>
+
+          <div class="projects-grid">
+            <!-- Featured Project 1: Wedding Invite Manager -->
+            <article class="project-card featured">
+              <div class="project-preview preview-desktop" aria-hidden="true">
+                <div class="mockup-window">
+                  <div class="mockup-bar">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="mockup-title">Wedding Invite Manager — Swing</span>
+                  </div>
+                  <div class="mockup-body">
+                    <div class="mockup-toolbar">
+                      <span class="mockup-pill active">All Guests</span>
+                      <span class="mockup-pill">+ Add Guest</span>
+                      <span class="mockup-pill">CRUD</span>
+                    </div>
+                    <div class="mockup-rows">
+                      <div class="mockup-row">
+                        <span class="row-name"></span>
+                        <span class="row-badge sent">Invited</span>
+                      </div>
+                      <div class="mockup-row">
+                        <span class="row-name short"></span>
+                        <span class="row-badge confirmed">Confirmed</span>
+                      </div>
+                      <div class="mockup-row">
+                        <span class="row-name med"></span>
+                        <span class="row-badge pending">Pending</span>
+                      </div>
+                      <div class="mockup-row">
+                        <span class="row-name"></span>
+                        <span class="row-badge confirmed">Confirmed</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <span class="project-type">Featured · Academic Project</span>
+                <h3>Wedding Invite Manager</h3>
+                <p>
+                  A desktop application built with Java Swing and JDBC connected
+                  to MySQL to organize wedding guest lists and invitations.
+                  Supports full CRUD operations with an intuitive interface that
+                  simplifies tracking and reduces manual effort.
+                </p>
+                <ul class="tag-list" aria-label="Technologies used">
+                  <li>Java Swing</li>
+                  <li>JDBC</li>
+                  <li>MySQL</li>
+                  <li>CRUD</li>
+                </ul>
+                <div class="project-links">
+                  <button
+                    type="button"
+                    class="btn primary small"
+                    id="openProjectModal"
+                  >
+                    Case Study
+                  </button>
+                  <a
+                    class="btn secondary small"
+                    href="https://github.com/Anny100"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    GitHub
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2: Personal Portfolio -->
+            <article class="project-card">
+              <div class="project-preview preview-web" aria-hidden="true">
+                <div class="mockup-window">
+                  <div class="mockup-bar">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="mockup-title">anis-ahmed.portfolio</span>
+                  </div>
+                  <div class="mockup-body web-body">
+                    <div class="web-hero-mini">
+                      <div class="web-lines">
+                        <span class="w-line lg"></span>
+                        <span class="w-line sm"></span>
+                        <span class="w-btn"></span>
+                      </div>
+                      <span class="web-avatar"></span>
+                    </div>
+                    <div class="web-cards">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <span class="project-type">Web Project</span>
+                <h3>Personal Portfolio Website</h3>
+                <p>
+                  This responsive portfolio crafted with semantic HTML, modern
+                  CSS custom properties, and vanilla JavaScript—featuring smooth
+                  section navigation, accessible interactions, and warm minimal
+                  visual design.
+                </p>
+                <ul class="tag-list" aria-label="Technologies used">
+                  <li>HTML5</li>
+                  <li>CSS3</li>
+                  <li>JavaScript</li>
+                  <li>A11y</li>
+                </ul>
+                <div class="project-links">
+                  <a
+                    class="btn secondary small"
+                    href="https://github.com/Anny100"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    View on GitHub
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3: Coming Soon -->
+            <article class="project-card coming-soon">
+              <div class="coming-soon-inner">
+                <span class="coming-icon" aria-hidden="true">
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"
+                    />
+                  </svg>
+                </span>
+                <span class="project-type">In Progress</span>
+                <h3>Next Project Coming Soon</h3>
+                <p>
+                  Currently exploring new ideas in Java, Python, and full-stack
+                  web development while practicing DSA problems regularly.
+                </p>
+                <div class="project-links centered">
+                  <a
+                    class="btn secondary small"
+                    href="https://leetcode.com/u/24_ahmed/"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    Follow on LeetCode
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education & Certifications -->
+      <section id="education" class="section section-alt">
+        <div class="container reveal">
+          <div class="section-head">
+            <span class="section-kicker">04 / Background</span>
+            <h2 class="section-title">Education &amp; certifications.</h2>
+          </div>
+
+          <div class="edu-layout">
+            <div class="timeline" aria-label="Education history">
+              <div class="timeline-item">
+                <div class="timeline-marker" aria-hidden="true"></div>
+                <div class="timeline-card">
+                  <div class="timeline-top">
+                    <span class="timeline-year">2025</span>
+                    <span class="timeline-score">66.32%</span>
+                  </div>
+                  <h3>Bachelor of Computer Applications (BCA)</h3>
+                  <p>D.K. College, Dumraon, Bihar</p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-marker" aria-hidden="true"></div>
+                <div class="timeline-card">
+                  <div class="timeline-top">
+                    <span class="timeline-year">2022</span>
+                    <span class="timeline-score">76.4%</span>
+                  </div>
+                  <h3>Higher Secondary (Class XII)</h3>
+                  <p>D.K. College, Dumraon, Bihar</p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-marker" aria-hidden="true"></div>
+                <div class="timeline-card">
+                  <div class="timeline-top">
+                    <span class="timeline-year">2020</span>
+                    <span class="timeline-score">75.4%</span>
+                  </div>
+                  <h3>Secondary (Class X)</h3>
+                  <p>CPSS High School, Dumraon, Bihar</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-column">
+              <div class="cert-card">
+                <span class="cert-badge" aria-hidden="true">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="8" r="6" />
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                  </svg>
+                </span>
+                <span class="info-label">Certification · 2024</span>
+                <h3>OOPs in Java Training</h3>
+                <p>CodersDome</p>
+                <p class="cert-desc">
+                  Structured training covering object-oriented programming
+                  principles in Java—encapsulation, inheritance, polymorphism,
+                  and abstraction.
+                </p>
+              </div>
+
+              <div class="cert-card subtle-card">
+                <span class="info-label">Interests &amp; Practice</span>
+                <h3>Always Learning</h3>
+                <ul class="interest-list">
+                  <li>Solving coding challenges on LeetCode</li>
+                  <li>Exploring new software &amp; web technologies</li>
+                  <li>Reading books across tech &amp; self-growth</li>
+                  <li>Playing badminton &amp; cricket</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section">
+        <div class="container reveal">
+          <div class="section-head">
+            <span class="section-kicker">05 / Contact</span>
+            <h2 class="section-title">Let’s build something together.</h2>
+          </div>
+
+          <div class="contact-layout">
+            <div class="contact-info">
+              <p class="contact-intro">
+                I’m open to internships, junior developer roles, and
+                collaborative learning projects. Feel free to reach out by email
+                or connect on LinkedIn.
+              </p>
+
+              <div class="contact-items">
+                <div class="contact-item">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                      />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                  </span>
+                  <div class="contact-item-text">
+                    <span class="info-label">Email</span>
+                    <a href="mailto:dmr.anisahmed@gmail.com"
+                      >dmr.anisahmed@gmail.com</a
+                    >
+                  </div>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    id="copyEmail"
+                    data-copy="dmr.anisahmed@gmail.com"
+                    aria-label="Copy email address"
+                  >
+                    Copy
+                  </button>
+                </div>
+
+                <div class="contact-item">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                      />
+                    </svg>
+                  </span>
+                  <div class="contact-item-text">
+                    <span class="info-label">Phone</span>
+                    <a href="tel:+918340246854">+91 83402 46854</a>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <div class="contact-item-text">
+                    <span class="info-label">Location</span>
+                    <span>Dumraon, Bihar, India</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="social-row">
+                <a
+                  class="social-pill"
+                  href="https://github.com/Anny100"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  >GitHub</a
+                >
+                <a
+                  class="social-pill"
+                  href="https://www.linkedin.com/in/anis-ahmed-b023b2383/"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  >LinkedIn</a
+                >
+                <a
+                  class="social-pill"
+                  href="https://leetcode.com/u/24_ahmed/"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  >LeetCode</a
+                >
+              </div>
+            </div>
+
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    placeholder="Your name"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="subject">Subject</label>
+                <input
+                  id="subject"
+                  name="subject"
+                  type="text"
+                  placeholder="Internship opportunity, collaboration, or hello"
+                />
+              </div>
+
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  placeholder="Tell me a little about what you're looking for..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-footer">
+                <button class="btn primary" type="submit">
+                  <span>Compose Email</span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                </button>
+                <span class="form-hint">Opens your default email app</span>
+              </div>
+
+              <p
+                id="formStatus"
+                class="form-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Project Case Study Modal -->
+    <div
+      class="modal-overlay"
+      id="projectModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      hidden
+    >
+      <div class="modal-dialog">
+        <button
+          type="button"
+          class="modal-close"
+          id="closeProjectModal"
+          aria-label="Close dialog"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+
+        <span class="section-kicker">Academic Project · Case Study</span>
+        <h3 id="modalTitle" class="modal-title">Wedding Invite Manager</h3>
+        <p class="modal-lead">
+          Desktop application built with Java Swing, JDBC, and MySQL to manage
+          guest lists and track wedding invitations cleanly.
+        </p>
+
+        <div class="modal-section">
+          <h4>What I Built</h4>
+          <ul class="modal-list">
+            <li>
+              <strong>Desktop GUI (Java Swing):</strong> Clean, easy-to-use
+              interface designed to keep guest management fast and approachable.
+            </li>
+            <li>
+              <strong>Database Integration (JDBC + MySQL):</strong> Persistent
+              storage layer connecting UI actions directly to structured MySQL
+              tables.
+            </li>
+            <li>
+              <strong>Full CRUD Operations:</strong> Create, view, update, and
+              delete guest entries and invitation statuses without manual
+              spreadsheets.
             </li>
           </ul>
-          <form id="contactForm" class="contact-form" novalidate>
-            <div class="field">
-              <label for="name">Name</label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                placeholder="Your name"
-                required
-              />
-            </div>
-            <div class="field">
-              <label for="email">Email</label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="you@example.com"
-                required
-              />
-            </div>
-            <div class="field">
-              <label for="message">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="4"
-                placeholder="How can I help?"
-                required
-              ></textarea>
-            </div>
-            <button class="btn primary" type="submit">Send</button>
-            <p
-              id="formStatus"
-              class="form-status"
-              role="status"
-              aria-live="polite"
-            ></p>
-          </form>
+        </div>
+
+        <div class="modal-section">
+          <h4>Stack</h4>
+          <ul class="tag-list">
+            <li>Java</li>
+            <li>Java Swing</li>
+            <li>JDBC</li>
+            <li>MySQL</li>
+            <li>OOP</li>
+          </ul>
+        </div>
+
+        <div class="modal-actions">
+          <a
+            class="btn primary small"
+            href="https://github.com/Anny100"
+            target="_blank"
+            rel="noreferrer noopener"
+            >Visit GitHub Profile</a
+          >
+          <button
+            type="button"
+            class="btn secondary small"
+            id="modalDoneBtn"
+          >
+            Close
+          </button>
         </div>
       </div>
-    </section>
+    </div>
 
+    <!-- Footer -->
     <footer class="site-footer">
-      <p>© <span id="year"></span> Anis Ahmed. All rights reserved.</p>
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="12" fill="currentColor" />
+              <path
+                d="M13.2 28.5L18.4 11.5H21.6L26.8 28.5H23.6L22.4 24.3H17.6L16.4 28.5H13.2ZM18.4 21.7H21.6L20 16.2L18.4 21.7Z"
+                fill="#3E2723"
+              />
+            </svg>
+          </span>
+          <p>© <span id="year">2026</span> Anis Ahmed. Built with HTML, CSS &amp; JS.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
     </footer>
 
-    <div id="cursorGlow" aria-hidden="true"></div>
-    <button id="backToTop" class="back-to-top" aria-label="Back to top">
-      ▲
+    <button
+      id="backToTop"
+      class="back-to-top"
+      type="button"
+      aria-label="Back to top"
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="18 15 12 9 6 15" />
+      </svg>
     </button>
 
     <script src="script.js"></script>
   </body>
-  <!-- References used: GitHub profile link for GitHub button text and target -->
 </html>
