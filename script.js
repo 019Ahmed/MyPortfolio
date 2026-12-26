@@ -96,18 +96,43 @@
   }
 
   /* ------------------------------------------------------------------------
-     Mobile Navigation Drawer
+     Animated Mobile Navigation Drawer (Hamburger -> Cross)
      ------------------------------------------------------------------------ */
   var navToggle = document.getElementById("navToggle");
   var mobileDrawer = document.getElementById("mobileDrawer");
   var navBackdrop = document.getElementById("navBackdrop");
+  var drawerCloseTimer = null;
 
-  function setMenuOpen(open) {
+  function setMenuOpen(open, instant) {
     if (!navToggle || !mobileDrawer) return;
+    clearTimeout(drawerCloseTimer);
     navToggle.setAttribute("aria-expanded", String(open));
-    mobileDrawer.hidden = !open;
     if (navBackdrop) navBackdrop.classList.toggle("show", open);
     html.style.overflow = open ? "hidden" : "";
+
+    if (open) {
+      mobileDrawer.hidden = false;
+      if (instant || prefersReducedMotion) {
+        mobileDrawer.classList.add("is-open");
+      } else {
+        // Force layout so browser animates from closed -> open cleanly
+        void mobileDrawer.offsetHeight;
+        requestAnimationFrame(function () {
+          mobileDrawer.classList.add("is-open");
+        });
+      }
+    } else {
+      mobileDrawer.classList.remove("is-open");
+      if (instant || prefersReducedMotion) {
+        mobileDrawer.hidden = true;
+      } else {
+        drawerCloseTimer = setTimeout(function () {
+          if (navToggle.getAttribute("aria-expanded") !== "true") {
+            mobileDrawer.hidden = true;
+          }
+        }, 320);
+      }
+    }
   }
 
   if (navToggle) {
@@ -125,7 +150,7 @@
     "resize",
     function () {
       if (window.innerWidth > 900 && mobileDrawer && !mobileDrawer.hidden) {
-        setMenuOpen(false);
+        setMenuOpen(false, true);
       }
     },
     { passive: true }
