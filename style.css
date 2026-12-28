@@ -416,9 +416,14 @@ header [data-tooltip]::after {
   border-radius: 12px;
   font-weight: 700;
   font-size: 1.12rem;
-  letter-spacing: 0.04em;
+  line-height: 1;
+  letter-spacing: 0.03em;
   color: var(--text-strong);
   transition: background-color 0.18s ease, transform 0.18s ease;
+}
+.brand-name {
+  line-height: 1;
+  display: inline-block;
 }
 .brand:hover {
   background: var(--card-hover);
@@ -444,10 +449,13 @@ header [data-tooltip]::after {
   margin-left: 8px;
 }
 .nav-link {
-  padding: 6px 11px;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
   border-radius: 10px;
   font-size: 0.94rem;
   font-weight: 600;
+  line-height: 1;
   color: var(--text-muted);
   transition: color 0.18s ease, background-color 0.18s ease;
 }
@@ -517,6 +525,7 @@ header [data-tooltip]::after {
   border: 1px solid var(--card-border);
   font-size: 0.9rem;
   font-weight: 700;
+  line-height: 1;
   color: var(--text-strong);
   transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -621,6 +630,7 @@ header [data-tooltip]::after {
   padding: 10px 16px;
   border-radius: 12px;
   font-weight: 600;
+  line-height: 1.25;
   white-space: nowrap;
   color: var(--text-base);
   opacity: 0;
@@ -742,10 +752,11 @@ header [data-tooltip]::after {
 .profile-role {
   font-family: var(--font-mono);
   font-size: 0.85rem;
+  line-height: 1.3;
   color: var(--accent);
   font-weight: 500;
   min-height: 1.3em;
-  display: flex;
+  display: inline-flex;
   align-items: center;
 }
 
@@ -755,6 +766,7 @@ header [data-tooltip]::after {
   height: 1em;
   background: var(--accent);
   margin-left: 3px;
+  flex-shrink: 0;
   animation: blink 1s steps(2, start) infinite;
 }
 @keyframes blink {
@@ -769,12 +781,14 @@ header [data-tooltip]::after {
   align-items: center;
   gap: 7px;
   width: fit-content;
+  max-width: 100%;
   font-size: 0.76rem;
   font-weight: 600;
+  line-height: 1.2;
   color: var(--text-base);
   background: var(--base-300);
   border: 1px solid var(--card-border);
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: var(--radius-pill);
 }
 
@@ -782,6 +796,7 @@ header [data-tooltip]::after {
   width: 7px;
   height: 7px;
   border-radius: 50%;
+  flex-shrink: 0;
   background: #22c55e;
   box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
   animation: pulseDot 2.2s ease-in-out infinite;
@@ -821,8 +836,20 @@ header [data-tooltip]::after {
   border: 1px solid transparent;
   font-size: 0.92rem;
   font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
   transition: transform 0.18s var(--ease-out), background-color 0.2s ease,
     box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.btn-primary-pill svg,
+.btn-soft-pill svg,
+.header-resume-btn svg,
+.section-label svg,
+.showcase-action svg,
+.contact-circle svg,
+.expertise-head svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .btn-primary-pill {
@@ -877,21 +904,22 @@ header [data-tooltip]::after {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 5px 2px;
-  line-height: 1.9;
+  gap: 6px 0;
+  line-height: 1.5;
 }
 
 .tag-item {
   border: 0;
   background: transparent;
-  padding: 0 2px;
+  padding: 0;
   font-size: 0.92rem;
   font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
   color: var(--text-base);
   text-transform: capitalize;
   display: inline-flex;
   align-items: baseline;
-  gap: 3px;
   transition: color 0.16s ease;
 }
 .tag-item:hover {
@@ -900,7 +928,9 @@ header [data-tooltip]::after {
 }
 .tag-sep {
   color: var(--text-dim);
-  margin-right: 6px;
+  line-height: 1.4;
+  margin-right: 7px;
+  margin-left: 1px;
 }
 
 .indicator-badge {
@@ -1039,21 +1069,24 @@ header [data-tooltip]::after {
 .edu-title {
   font-size: 0.96rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
   color: var(--text-strong);
 }
 .edu-inst {
   font-size: 0.82rem;
+  line-height: 1.35;
   color: var(--text-muted);
 }
 .edu-meta {
   font-family: var(--font-mono);
   font-size: 0.74rem;
+  line-height: 1.2;
   color: var(--text-strong);
   background: var(--base-300);
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
-  margin-top: 2px;
+  margin-top: auto;
 }
 
 .cert-strip {
@@ -1363,7 +1396,7 @@ header [data-tooltip]::after {
 }
 
 .sheet-content {
-  padding: 13px 14px 32px;
+  padding: 14px 15px 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1373,19 +1406,23 @@ header [data-tooltip]::after {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
 }
 
 .sheet-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   width: fit-content;
   font-size: 0.68rem;
   font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: #93c5fd;
   background: rgba(37, 99, 235, 0.2);
-  padding: 3px 8px;
+  padding: 4px 9px;
   border-radius: 999px;
 }
 [data-theme="light"] .sheet-badge {
@@ -1490,12 +1527,16 @@ header [data-tooltip]::after {
 }
 
 .filter-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   background: transparent;
-  padding: 6px 13px;
+  padding: 7px 14px;
   border-radius: 999px;
   font-size: 0.84rem;
   font-weight: 600;
+  line-height: 1;
   color: var(--text-muted);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -1590,29 +1631,33 @@ header [data-tooltip]::after {
 
 .skill-tile-meta {
   display: flex;
+  flex: 1;
+  width: 100%;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
 }
 .skill-tile-meta h3 {
   font-size: 1.02rem;
   font-weight: 700;
+  line-height: 1.2;
   color: var(--text-strong);
   letter-spacing: 0.02em;
 }
 .skill-focus {
   font-size: 0.78rem;
   color: var(--text-muted);
-  line-height: 1.3;
+  line-height: 1.35;
 }
 .tier-pill {
-  margin-top: 4px;
+  margin-top: auto;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
+  line-height: 1.2;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: var(--base-300);
   border: 1px solid var(--card-border);
@@ -1766,8 +1811,9 @@ header [data-tooltip]::after {
   gap: 8px;
   font-size: 0.92rem;
   font-weight: 600;
+  line-height: 1.2;
   color: var(--text-base);
-  padding: 4px 6px;
+  padding: 4px 8px 4px 4px;
   border-radius: 999px;
   transition: color 0.18s ease, background-color 0.18s ease;
 }
@@ -1881,6 +1927,9 @@ header [data-tooltip]::after {
   font-size: 0.86rem;
   font-weight: 600;
 }
+.form-status:empty {
+  display: none;
+}
 .form-status.error { color: #f87171; }
 .form-status.success { color: var(--accent); }
 
@@ -1915,7 +1964,10 @@ header [data-tooltip]::after {
 .footer-copy {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  line-height: 1.4;
 }
 .footer-sep {
   opacity: 0.45;
@@ -1977,6 +2029,8 @@ header [data-tooltip]::after {
 .modal-title {
   font-size: 1.5rem;
   font-weight: 700;
+  line-height: 1.2;
+  padding-right: 44px;
   color: var(--text-strong);
 }
 .modal-lead {
@@ -2084,7 +2138,7 @@ header [data-tooltip]::after {
    -------------------------------------------------------------------------- */
 .page-hero {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
@@ -2371,14 +2425,19 @@ header [data-tooltip]::after {
 .explore-card strong {
   display: block;
   font-size: 0.98rem;
+  line-height: 1.3;
   color: var(--text-strong);
 }
 .explore-card span {
+  display: block;
   font-size: 0.8rem;
+  line-height: 1.35;
   color: var(--text-muted);
 }
 .explore-arrow {
   font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
   color: var(--primary);
   font-weight: 700;
   transition: transform 0.2s ease;
@@ -2412,7 +2471,7 @@ header [data-tooltip]::after {
 .carousel-heading {
   width: 100%;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
@@ -2595,6 +2654,7 @@ header [data-tooltip]::after {
 
 .showcase-copy {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 10px;
 }
@@ -2675,6 +2735,7 @@ header [data-tooltip]::after {
   padding: 4px 2px;
   font-size: 0.94rem;
   font-weight: 700;
+  line-height: 1;
   color: #ffffff;
   transition: transform 0.2s var(--ease-out), color 0.18s ease;
 }
@@ -2940,6 +3001,12 @@ header [data-tooltip]::after {
   }
   .profile-heading {
     align-items: center;
+  }
+  .profile-role {
+    justify-content: center;
+  }
+  .status-badge {
+    justify-content: center;
   }
   .profile-name {
     font-size: 1.48rem;
