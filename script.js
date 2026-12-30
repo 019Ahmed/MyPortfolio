@@ -591,6 +591,21 @@
     );
     var total = slides.length;
     var activeIndex = 0;
+    var track = carouselStage.querySelector(".carousel-track");
+
+    function syncCarouselHeight() {
+      if (!track || !slides.length) return;
+      var maxCardH = 0;
+      slides.forEach(function (slide) {
+        var card = slide.querySelector(".showcase-card");
+        if (card) {
+          maxCardH = Math.max(maxCardH, card.offsetHeight);
+        }
+      });
+      if (maxCardH > 0) {
+        track.style.height = maxCardH + "px";
+      }
+    }
 
     function getRelativePos(index) {
       var diff = (index - activeIndex + total) % total;
@@ -610,6 +625,7 @@
         dot.classList.toggle("active", isActive);
         dot.setAttribute("aria-selected", String(isActive));
       });
+      syncCarouselHeight();
     }
 
     function goToSlide(next) {
@@ -686,6 +702,8 @@
       }
     });
 
+    window.addEventListener("resize", syncCarouselHeight, { passive: true });
+    window.addEventListener("load", syncCarouselHeight);
     renderCarousel();
   }
 
