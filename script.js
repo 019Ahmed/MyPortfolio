@@ -322,22 +322,36 @@
   /* ------------------------------------------------------------------------
      Skill Filters & Sidebar Tag Cloud Jump
      ------------------------------------------------------------------------ */
+  var filterWrap = document.getElementById("skillFilterWrap");
+  var filterToggle = document.getElementById("skillFilterToggle");
+  var filterLabel = document.getElementById("skillFilterLabel");
   var filterButtons = Array.prototype.slice.call(
     document.querySelectorAll(".filter-pill[data-filter]")
   );
   var skillTiles = Array.prototype.slice.call(
-    document.querySelectorAll(".skill-tile[data-category]")
+    document.querySelectorAll(".skill-tile[data-category], .skills-tl-item[data-category]")
   );
   var toolChips = Array.prototype.slice.call(
     document.querySelectorAll(".tool-chip[data-category]")
   );
 
+  function setFilterMenuOpen(open) {
+    if (!filterWrap || !filterToggle) return;
+    filterWrap.classList.toggle("is-open", open);
+    filterToggle.setAttribute("aria-expanded", String(open));
+  }
+
   function setSkillFilter(filter) {
+    var activeLabel = "";
     filterButtons.forEach(function (btn) {
       var active = btn.getAttribute("data-filter") === filter;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-selected", String(active));
+      if (active) activeLabel = (btn.textContent || "").replace(/\s+/g, " ").trim();
     });
+    if (filterLabel && activeLabel) {
+      filterLabel.textContent = activeLabel;
+    }
 
     skillTiles.forEach(function (tile) {
       var match =
@@ -352,10 +366,36 @@
     });
   }
 
+  if (filterToggle) {
+    filterToggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var isOpen = filterWrap && filterWrap.classList.contains("is-open");
+      setFilterMenuOpen(!isOpen);
+    });
+  }
+
   filterButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       setSkillFilter(btn.getAttribute("data-filter") || "all");
+      setFilterMenuOpen(false);
     });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (
+      filterWrap &&
+      filterWrap.classList.contains("is-open") &&
+      !filterWrap.contains(e.target)
+    ) {
+      setFilterMenuOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && filterWrap && filterWrap.classList.contains("is-open")) {
+      setFilterMenuOpen(false);
+      if (filterToggle) filterToggle.focus();
+    }
   });
 
   document.querySelectorAll("[data-jump-filter]").forEach(function (tagBtn) {
@@ -383,7 +423,7 @@
     var requestedFilter = params.get("filter");
     if (
       requestedFilter &&
-      ["all", "programming", "web", "data"].indexOf(requestedFilter) !== -1
+      ["all", "programming", "backend", "web", "data"].indexOf(requestedFilter) !== -1
     ) {
       setSkillFilter(requestedFilter);
     }

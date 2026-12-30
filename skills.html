@@ -1,482 +1,500 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#2a303c" id="themeColorMeta" />
-    <meta name="description" content="Explore Anis Ahmed's core skills across C, MySQL, HTML, CSS, JavaScript, Java, and supporting tools." />
-    <meta name="author" content="Anis Ahmed" />
-    <meta property="og:title" content="Skills — Anis Ahmed" />
-    <meta property="og:description" content="Explore Anis Ahmed's core skills across C, MySQL, HTML, CSS, JavaScript, Java, and supporting tools." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Skills — Anis Ahmed" />
-    <meta name="twitter:description" content="Explore Anis Ahmed's core skills across C, MySQL, HTML, CSS, JavaScript, Java, and supporting tools." />
-    <title>Skills — Anis Ahmed</title>
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='34' font-weight='700'%3EA%3C/text%3E%3C/svg%3E"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Titillium+Web:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem("portfolio-theme");
-          if (saved === "light" || saved === "dark") {
-            document.documentElement.setAttribute("data-theme", saved);
-          }
-        } catch (e) {}
-      })();
-    </script>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body data-page="skills">
-    <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <!-- Ambient Blurred Gradient Polygons -->
-    <div class="ambient-glow ambient-top" aria-hidden="true">
-      <div class="ambient-poly poly-top"></div>
-    </div>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#2a303c" id="themeColorMeta" />
+  <meta name="description"
+    content="Explore Anis Ahmed's core skills across C, MySQL, HTML, CSS, JavaScript, Java, and supporting tools." />
+  <meta name="author" content="Anis Ahmed" />
+  <meta property="og:title" content="Skills — Anis Ahmed" />
+  <meta property="og:description"
+    content="Explore Anis Ahmed's core skills across C, MySQL, HTML, CSS, JavaScript, Java, and supporting tools." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Skills — Anis Ahmed" />
+  <meta name="twitter:description"
+    content="Explore Anis Ahmed's core skills across C, MySQL, HTML, CSS, JavaScript, Java, and supporting tools." />
+  <title>Skills — Anis Ahmed</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='34' font-weight='700'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Titillium+Web:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
 
-    <div class="page-shell">
-      <!-- Sticky Glass Header -->
-      <header class="site-header" id="siteHeader">
-        <div class="header-progress" id="scrollProgress" aria-hidden="true"></div>
-        <div class="header-inner">
-          <div class="header-left">
-            <a
-              class="brand"
-              href="index.html"
-              data-tooltip="Home"
-              aria-label="Anis Ahmed — Home"
-            >
-              <span class="brand-avatar" aria-hidden="true">
-                <img
-                  src="media/profile-fit.jpg"
-                  alt=""
-                  width="34"
-                  height="34"
-                  loading="eager"
-                />
-              </span>
-              <span class="brand-name">Anis Ahmed</span>
-            </a>
+<body data-page="skills">
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-            <nav class="site-nav" id="siteNav" aria-label="Primary">
-              <ul id="nav-list" class="nav-list">
-                <li><a href="index.html" class="nav-link" data-nav="home">Home</a></li>
-                <li><a href="about.html" class="nav-link" data-nav="about">About</a></li>
-                <li><a href="skills.html" class="nav-link active" data-nav="skills" aria-current="page">Skills</a></li>
-                <li><a href="projects.html" class="nav-link" data-nav="projects">Projects</a></li>
-                <li><a href="education.html" class="nav-link" data-nav="education">Education</a></li>
-                <li><a href="contact.html" class="nav-link" data-nav="contact">Contact</a></li>
-              </ul>
-            </nav>
-          </div>
+  <!-- Ambient Blurred Gradient Polygons -->
+  <div class="ambient-glow ambient-top" aria-hidden="true">
+    <div class="ambient-poly poly-top"></div>
+  </div>
 
-          <div class="header-right">
-            <button
-              type="button"
-              id="themeToggle"
-              class="icon-btn swap-btn"
-              data-tooltip="Switch theme"
-              aria-label="Toggle light and dark theme"
-              aria-pressed="false"
-            >
-              <svg
-                class="swap-icon icon-sun"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-              </svg>
-              <svg
-                class="swap-icon icon-moon"
-                width="19"
-                height="19"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-            </button>
-
-            <a
-              class="header-resume-btn"
-              href="media/Anis_Ahmed_Resume.pdf"
-              download
-              aria-label="Download Resume PDF"
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.1"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span>Resume</span>
-            </a>
-
-            <div class="header-socials" aria-label="Social links">
-              <a
-                class="icon-btn subtle"
-                href="mailto:dmr.anisahmed@gmail.com"
-                data-tooltip="Email"
-                aria-label="Email Anis Ahmed"
-              >
-                <svg
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-              </a>
-              <a
-                class="icon-btn subtle"
-                href="https://github.com/Anny100"
-                target="_blank"
-                rel="noreferrer noopener"
-                data-tooltip="GitHub"
-                aria-label="GitHub profile"
-              >
-                <svg
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.52 11.52 0 0 1 3.003-.404c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"
-                  />
-                </svg>
-              </a>
-              <a
-                class="icon-btn subtle"
-                href="https://www.linkedin.com/in/anis-ahmed-b023b2383/"
-                target="_blank"
-                rel="noreferrer noopener"
-                data-tooltip="LinkedIn"
-                aria-label="LinkedIn profile"
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.036-1.852-3.036-1.853 0-2.136 1.447-2.136 2.943v5.662H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.852 3.37-1.852 3.602 0 4.268 2.371 4.268 5.455v6.288zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM6.999 20.452H3.671V9H7v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                  />
-                </svg>
-              </a>
-              <a
-                class="icon-btn subtle"
-                href="https://leetcode.com/u/24_ahmed/"
-                target="_blank"
-                rel="noreferrer noopener"
-                data-tooltip="LeetCode"
-                aria-label="LeetCode profile"
-              >
-                <svg
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
-                </svg>
-              </a>
-            </div>
-
-            <button
-              type="button"
-              id="navToggle"
-              class="icon-btn nav-toggle"
-              aria-expanded="false"
-              aria-controls="mobileDrawer"
-              aria-label="Toggle navigation menu"
-            >
-              <svg
-                class="icon-menu"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <line x1="4" y1="7" x2="20" y2="7" />
-                <line x1="4" y1="12" x2="20" y2="12" />
-                <line x1="4" y1="17" x2="20" y2="17" />
-              </svg>
-              <svg
-                class="icon-close"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <line x1="6" y1="6" x2="18" y2="18" />
-                <line x1="18" y1="6" x2="6" y2="18" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="mobile-drawer" id="mobileDrawer" hidden>
-          <a href="index.html">Home</a>
-          <a href="about.html">About</a>
-          <a href="skills.html">Skills</a>
-          <a href="projects.html">Projects</a>
-          <a href="education.html">Education</a>
-          <a href="contact.html">Contact</a>
-          <a
-            class="mobile-resume-link"
-            href="media/Anis_Ahmed_Resume.pdf"
-            download
-          >
-            Download Resume PDF
+  <div class="page-shell">
+    <!-- Sticky Glass Header -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-progress" id="scrollProgress" aria-hidden="true"></div>
+      <div class="header-inner">
+        <div class="header-left">
+          <a class="brand" href="index.html" data-tooltip="Home" aria-label="Anis Ahmed — Home">
+            <span class="brand-avatar" aria-hidden="true">
+              <img src="media/profile-fit.jpg" alt="" width="34" height="34" loading="eager" />
+            </span>
+            <span class="brand-name">Anis Ahmed</span>
           </a>
+
+          <nav class="site-nav" id="siteNav" aria-label="Primary">
+            <ul id="nav-list" class="nav-list">
+              <li><a href="index.html" class="nav-link" data-nav="home">Home</a></li>
+              <li><a href="about.html" class="nav-link" data-nav="about">About</a></li>
+              <li><a href="skills.html" class="nav-link active" data-nav="skills" aria-current="page">Skills</a></li>
+              <li><a href="projects.html" class="nav-link" data-nav="projects">Projects</a></li>
+              <li><a href="education.html" class="nav-link" data-nav="education">Education</a></li>
+              <li><a href="contact.html" class="nav-link" data-nav="contact">Contact</a></li>
+            </ul>
+          </nav>
         </div>
-      </header>
-      <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
-      <main id="main-content" class="container-main">
-        <section class="p-card page-hero reveal in">
-          <div class="page-hero-copy">
-            <span class="page-kicker">02 / Skills</span>
-            <h1 class="page-title">Tools &amp; technologies I work with.</h1>
-            <p class="page-subtitle">
-              Filter by category to explore my core programming, web, and database strengths.
-            </p>
-          </div>
-          <div class="legend-row" aria-label="Proficiency legend">
-            <span class="legend-item"><span class="legend-dot strong"></span>Strong</span>
-            <span class="legend-item"><span class="legend-dot solid"></span>Solid</span>
-            <span class="legend-item"><span class="legend-dot growing"></span>Growing</span>
-          </div>
-        </section>
+        <div class="header-right">
+          <button type="button" id="themeToggle" class="icon-btn swap-btn" data-tooltip="Switch theme"
+            aria-label="Toggle light and dark theme" aria-pressed="false">
+            <svg class="swap-icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="swap-icon icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
 
-        <section id="skills" class="dash-section reveal in">
-          <div class="section-heading-row skills-header-row">
-            <h2 class="section-label">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="7" height="7" x="3" y="3" rx="1.5" />
-                <rect width="7" height="7" x="14" y="3" rx="1.5" />
-                <rect width="7" height="7" x="14" y="14" rx="1.5" />
-                <rect width="7" height="7" x="3" y="14" rx="1.5" />
+          <a class="header-resume-btn" href="media/Anis_Ahmed_Resume.pdf" download aria-label="Download Resume PDF">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Resume</span>
+          </a>
+
+          <div class="header-socials" aria-label="Social links">
+            <a class="icon-btn subtle" href="mailto:dmr.anisahmed@gmail.com" data-tooltip="Email"
+              aria-label="Email Anis Ahmed">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
-              <span>Core Skills</span>
-            </h2>
+            </a>
+            <a class="icon-btn subtle" href="https://github.com/Anny100" target="_blank" rel="noreferrer noopener"
+              data-tooltip="GitHub" aria-label="GitHub profile">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.52 11.52 0 0 1 3.003-.404c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+            </a>
+            <a class="icon-btn subtle" href="https://www.linkedin.com/in/anis-ahmed-b023b2383/" target="_blank"
+              rel="noreferrer noopener" data-tooltip="LinkedIn" aria-label="LinkedIn profile">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.036-1.852-3.036-1.853 0-2.136 1.447-2.136 2.943v5.662H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.852 3.37-1.852 3.602 0 4.268 2.371 4.268 5.455v6.288zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM6.999 20.452H3.671V9H7v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </a>
+            <a class="icon-btn subtle" href="https://leetcode.com/u/24_ahmed/" target="_blank" rel="noreferrer noopener"
+              data-tooltip="LeetCode" aria-label="LeetCode profile">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </a>
+          </div>
 
-            <div class="skill-filters" role="tablist" aria-label="Filter skills by category">
-              <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-filter="all">All</button>
-              <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="programming">Programming</button>
+          <button type="button" id="navToggle" class="icon-btn nav-toggle" aria-expanded="false"
+            aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+            <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+            <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobileDrawer" hidden>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="education.html">Education</a>
+        <a href="contact.html">Contact</a>
+        <a class="mobile-resume-link" href="media/Anis_Ahmed_Resume.pdf" download>
+          Download Resume PDF
+        </a>
+      </div>
+    </header>
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+    <main id="main-content" class="container-main">
+      <section class="p-card page-hero reveal in">
+        <div class="page-hero-copy">
+          <span class="page-kicker">02 / Skills</span>
+          <h1 class="page-title">Tools &amp; technologies I work with.</h1>
+          <p class="page-subtitle">
+            Filter by category to explore my core programming, web, and database strengths.
+          </p>
+        </div>
+      </section>
+
+      <section id="skills" class="dash-section reveal in">
+        <div class="section-heading-row skills-header-row">
+          <h2 class="section-label">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="7" height="7" x="3" y="3" rx="1.5" />
+              <rect width="7" height="7" x="14" y="3" rx="1.5" />
+              <rect width="7" height="7" x="14" y="14" rx="1.5" />
+              <rect width="7" height="7" x="3" y="14" rx="1.5" />
+            </svg>
+            <span>Skills Breakdown</span>
+          </h2>
+
+          <div class="skill-filter-wrap" id="skillFilterWrap">
+            <button type="button" class="skill-filter-toggle" id="skillFilterToggle" aria-expanded="false"
+              aria-controls="skillFilterMenu">
+              <span id="skillFilterLabel">All</span>
+              <svg class="filter-toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            <div class="skill-filters" id="skillFilterMenu" role="tablist" aria-label="Filter skills by category">
+              <button type="button" class="filter-pill active" role="tab" aria-selected="true"
+                data-filter="all">All</button>
+              <button type="button" class="filter-pill" role="tab" aria-selected="false"
+                data-filter="programming">Languages</button>
+              <button type="button" class="filter-pill" role="tab" aria-selected="false"
+                data-filter="backend">Backend</button>
               <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="web">Web</button>
-              <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="data">Database &amp; Tools</button>
+              <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="data">Database
+                &amp; Tools</button>
             </div>
           </div>
+        </div>
 
-          <div class="apps-skills-grid" id="skillsGrid">
-            <article class="p-card skill-tile" data-category="programming">
-              <div class="skill-icon-badge tone-blue" aria-hidden="true">
-                <span class="skill-mono">C</span>
-              </div>
-              <div class="skill-tile-meta">
-                <h3>C</h3>
-                <span class="skill-focus">Logic &amp; Fundamentals</span>
-                <span class="tier-pill strong">Strong</span>
-              </div>
-            </article>
-
-            <article class="p-card skill-tile" data-category="data">
-              <div class="skill-icon-badge tone-teal" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Vertical Categorized Timeline (aligned with Anis_Ahmed_Resume.pdf) -->
+        <div class="skills-timeline" id="skillsTimeline">
+          <article class="p-card skills-tl-item" data-category="programming">
+            <h3>Programming Languages</h3>
+            <div class="skills-tl-list">
+              <span class="skills-tl-chip">
+                <i class="devicon-c-plain colored" aria-hidden="true"></i>
+                <span>C</span>
+              </span>
+              <span class="skills-tl-chip">
+                <i class="devicon-java-plain colored" aria-hidden="true"></i>
+                <span>Java</span>
+              </span>
+              <span class="skills-tl-chip">
+                <i class="devicon-python-plain colored" aria-hidden="true"></i>
+                <span>Python</span>
+              </span>
+              <span class="skills-tl-chip">
+                <i class="devicon-html5-plain colored" aria-hidden="true"></i>
+                <span>HTML5</span>
+              </span>
+              <span class="skills-tl-chip">
+                <i class="devicon-css3-plain colored" aria-hidden="true"></i>
+                <span>CSS3</span>
+              </span>
+              <span class="skills-tl-chip">
+                <i class="devicon-javascript-plain colored" aria-hidden="true"></i>
+                <span>JavaScript</span>
+              </span>
+              <span class="skills-tl-chip">
+                <svg class="chip-svg tone-sky" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
                   <ellipse cx="12" cy="5" rx="9" ry="3" />
                   <path d="M3 5v14a9 3 0 0 0 18 0V5" />
                   <path d="M3 12a9 3 0 0 0 18 0" />
                 </svg>
-              </div>
-              <div class="skill-tile-meta">
-                <h3>MySQL</h3>
-                <span class="skill-focus">Schemas &amp; CRUD</span>
-                <span class="tier-pill strong">Strong</span>
-              </div>
-            </article>
-
-            <article class="p-card skill-tile" data-category="web">
-              <div class="skill-icon-badge tone-orange" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
-                </svg>
-              </div>
-              <div class="skill-tile-meta">
-                <h3>HTML</h3>
-                <span class="skill-focus">Semantic Structure</span>
-                <span class="tier-pill strong">Strong</span>
-              </div>
-            </article>
-
-            <article class="p-card skill-tile" data-category="web">
-              <div class="skill-icon-badge tone-sky" aria-hidden="true">
-                <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="3" />
-                  <line x1="3" y1="9" x2="21" y2="9" />
-                  <line x1="9" y1="21" x2="9" y2="9" />
-                </svg>
-              </div>
-              <div class="skill-tile-meta">
-                <h3>CSS</h3>
-                <span class="skill-focus">Responsive Layout</span>
-                <span class="tier-pill solid">Solid</span>
-              </div>
-            </article>
-
-            <article class="p-card skill-tile" data-category="web">
-              <div class="skill-icon-badge tone-amber" aria-hidden="true">
-                <span class="skill-mono">JS</span>
-              </div>
-              <div class="skill-tile-meta">
-                <h3>JavaScript</h3>
-                <span class="skill-focus">Interactive DOM UI</span>
-                <span class="tier-pill solid">Solid</span>
-              </div>
-            </article>
-
-            <article class="p-card skill-tile" data-category="programming">
-              <div class="skill-icon-badge tone-violet" aria-hidden="true">
-                <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
-                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
-                  <line x1="6" y1="2" x2="6" y2="4" />
-                  <line x1="10" y1="2" x2="10" y2="4" />
-                  <line x1="14" y1="2" x2="14" y2="4" />
-                </svg>
-              </div>
-              <div class="skill-tile-meta">
-                <h3>Java</h3>
-                <span class="skill-focus">OOP · Swing · JDBC</span>
-                <span class="tier-pill growing">Growing</span>
-              </div>
-            </article>
-          </div>
-
-          <div class="toolkit-bar" id="toolboxChips">
-            <span class="toolkit-label">Also in my toolkit:</span>
-            <span class="tool-chip" data-category="programming">Python</span>
-            <span class="tool-chip" data-category="programming">OOP</span>
-            <span class="tool-chip" data-category="programming">Java Swing</span>
-            <span class="tool-chip" data-category="programming">JDBC</span>
-            <span class="tool-chip" data-category="data">CRUD Design</span>
-            <span class="tool-chip" data-category="data">GitHub</span>
-            <span class="tool-chip" data-category="data">VS Code</span>
-            <span class="tool-chip" data-category="data">MS Office</span>
-            <span class="tool-chip" data-category="web">Responsive UI</span>
-          </div>
-        </section>
-      </main>
-
-      <!-- Footer -->
-      <footer class="site-footer">
-        <div class="footer-container">
-          <div class="footer-divider" aria-hidden="true"></div>
-          <div class="footer-inner">
-            <div class="footer-copy">
-              <span>© <span id="year">2026</span> Anis Ahmed</span>
-              <span class="footer-sep" aria-hidden="true">|</span>
-              <span>Dumraon, Bihar, India</span>
+                <span>SQL</span>
+              </span>
             </div>
-            <ul class="footer-links">
-              <li><a href="about.html">About</a></li>
-              <li><a href="skills.html">Skills</a></li>
-              <li><a href="projects.html">Projects</a></li>
-              <li><a href="education.html">Education</a></li>
-              <li><a href="contact.html">Contact</a></li>
-            </ul>
+          </article>
+
+          <article class="p-card skills-tl-item" data-category="backend">
+            <h3>Backend, Desktop &amp; Architecture</h3>
+            <div class="skills-tl-list">
+              <span class="skills-tl-chip">
+                <i class="devicon-spring-original colored" aria-hidden="true"></i>
+                <span>Spring Boot</span>
+              </span>
+              <span class="skills-tl-chip">
+                <svg class="chip-svg tone-sky" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M12 22v-5" />
+                  <path d="M9 8V2" />
+                  <path d="M15 8V2" />
+                  <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />
+                </svg>
+                <span>REST APIs</span>
+              </span>
+              <span class="skills-tl-chip">
+                <svg class="chip-svg tone-teal" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span>Spring Security</span>
+              </span>
+              <span class="skills-tl-chip">
+                <svg class="chip-svg tone-violet" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <circle cx="7.5" cy="15.5" r="4.5" />
+                  <path d="m21 2-9.6 9.6" />
+                  <path d="m15.5 7.5 3 3L22 7l-3-3" />
+                </svg>
+                <span>JWT</span>
+              </span>
+              <span class="skills-tl-chip">
+                <i class="devicon-java-plain colored" aria-hidden="true"></i>
+                <span>Java Swing</span>
+              </span>
+              <span class="skills-tl-chip">
+                <svg class="chip-svg tone-orange" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <line x1="3" y1="9" x2="21" y2="9" />
+                  <line x1="9" y1="9" x2="9" y2="20" />
+                </svg>
+                <span>AWT</span>
+              </span>
+              <span class="skills-tl-chip">
+                <svg class="chip-svg tone-blue" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+                  <path d="m2 17 10 5 10-5" />
+                  <path d="m2 12 10 5 10-5" />
+                </svg>
+                <span>MVC Architecture</span>
+              </span>
+              <span class="skills-tl-chip">
+                <svg class="chip-svg tone-orange" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="m21 16-9 5-9-5V8l9-5 9 5Z" />
+                  <path d="M3.27 6.96 12 12.01l8.73-5.05" />
+                  <line x1="12" y1="22.08" x2="12" y2="12" />
+                </svg>
+                <span>OOP</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="p-card skills-tl-item" data-category="web">
+            <h3>Frontend &amp; Web UI</h3>
+            <div class="skills-tl-list">
+              <span class="skills-tl-chip">
+                <i class="devicon-html5-plain colored" aria-hidden="true"></i>
+                <span>Semantic HTML</span>
+              </span>
+              <span class="skills-tl-chip">
+                <i class="devicon-css3-plain colored" aria-hidden="true"></i>
+                <span>Modern CSS &amp; Layout</span>
+              </span>
+              <span class="skills-tl-chip">
+                <svg class="chip-svg tone-teal" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+                <span>Responsive UI</span>
+              </span>
+              <span class="skills-tl-chip">
+                <i class="devicon-javascript-plain colored" aria-hidden="true"></i>
+                <span>DOM Scripting</span>
+              </span>
+              <span class="skills-tl-chip">
+                <svg class="chip-svg tone-violet" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8v4l3 2" />
+                </svg>
+                <span>Accessible Design (A11y)</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="p-card skills-tl-item" data-category="data">
+            <h3>Databases &amp; Data Access</h3>
+            <div class="skills-tl-list">
+              <span class="skills-tl-chip">
+                <i class="devicon-mysql-plain colored" aria-hidden="true"></i>
+                <span>MySQL</span>
+              </span>
+              <span class="skills-tl-chip">
+                <svg class="chip-svg tone-sky" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                  <path d="M3 12a9 3 0 0 0 18 0" />
+                </svg>
+                <span>SQL</span>
+              </span>
+              <span class="skills-tl-chip">
+                <svg class="chip-svg tone-blue" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+                <span>JDBC</span>
+              </span>
+              <span class="skills-tl-chip">
+                <svg class="chip-svg tone-teal" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="3" rx="2" />
+                  <line x1="3" y1="9" x2="21" y2="9" />
+                  <line x1="3" y1="15" x2="21" y2="15" />
+                  <line x1="9" y1="9" x2="9" y2="21" />
+                </svg>
+                <span>CRUD Operations</span>
+              </span>
+              <span class="skills-tl-chip">
+                <svg class="chip-svg tone-orange" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                </svg>
+                <span>Relational Databases</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="p-card skills-tl-item" data-category="data">
+            <h3>Tools &amp; IDEs</h3>
+            <div class="skills-tl-list">
+              <span class="skills-tl-chip">
+                <i class="devicon-git-plain colored" aria-hidden="true"></i>
+                <span>Git</span>
+              </span>
+              <span class="skills-tl-chip">
+                <i class="devicon-github-original icon-adapt" aria-hidden="true"></i>
+                <span>GitHub</span>
+              </span>
+              <span class="skills-tl-chip">
+                <i class="devicon-postman-plain colored" aria-hidden="true"></i>
+                <span>Postman</span>
+              </span>
+              <span class="skills-tl-chip">
+                <i class="devicon-maven-plain colored" aria-hidden="true"></i>
+                <span>Maven</span>
+              </span>
+              <span class="skills-tl-chip">
+                <i class="devicon-vscode-plain colored" aria-hidden="true"></i>
+                <span>VS Code</span>
+              </span>
+              <span class="skills-tl-chip">
+                <i class="devicon-intellij-plain colored" aria-hidden="true"></i>
+                <span>IntelliJ IDEA</span>
+              </span>
+              <span class="skills-tl-chip">
+                <svg class="chip-svg tone-orange" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="8" y1="13" x2="16" y2="13" />
+                  <line x1="8" y1="17" x2="16" y2="17" />
+                </svg>
+                <span>MS Office</span>
+              </span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-divider" aria-hidden="true"></div>
+        <div class="footer-inner">
+          <div class="footer-copy">
+            <span>© <span id="year">2026</span> Anis Ahmed</span>
+            <span class="footer-sep" aria-hidden="true">|</span>
+            <span>Dumraon, Bihar, India</span>
           </div>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
         </div>
-        <div class="ambient-glow ambient-bottom" aria-hidden="true">
-          <div class="ambient-poly poly-bottom"></div>
-        </div>
-      </footer>
-    </div>
+      </div>
+      <div class="ambient-glow ambient-bottom" aria-hidden="true">
+        <div class="ambient-poly poly-bottom"></div>
+      </div>
+    </footer>
+  </div>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Back to Top -->
-    <button
-      id="backToTop"
-      class="back-to-top"
-      type="button"
-      data-tooltip="Back to top"
-      aria-label="Back to top"
-    >
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.4"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <polyline points="18 15 12 9 6 15" />
-      </svg>
-    </button>
+  <!-- Back to Top -->
+  <button id="backToTop" class="back-to-top" type="button" data-tooltip="Back to top" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
 
-    <script src="script.js"></script>
-  </body>
+  <script src="script.js"></script>
+</body>
+
 </html>
