@@ -218,8 +218,8 @@
 
     if (header) header.classList.toggle("scrolled", scrollY > 12);
     if (progressBar && docHeight > 0) {
-      var pct = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
-      progressBar.style.width = pct.toFixed(2) + "%";
+      var ratio = Math.min(1, Math.max(0, scrollY / docHeight));
+      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
     }
     if (backToTop) backToTop.classList.toggle("show", scrollY > 320);
 
@@ -592,9 +592,19 @@
     var total = slides.length;
     var activeIndex = 0;
     var track = carouselStage.querySelector(".carousel-track");
+    var lastTrackWidth = 0;
 
-    function syncCarouselHeight() {
+    function syncCarouselLayout(force) {
       if (!track || !slides.length) return;
+      var trackW = track.clientWidth;
+      if (!force && trackW === lastTrackWidth) return;
+      lastTrackWidth = trackW;
+
+      var cardW = slides[0].offsetWidth || 500;
+      // Match react-spring-3d-carousel offsetRadius=1 exact wing centers using pure GPU translate3d
+      var shift = Math.max(0, trackW / 2 - cardW * 0.25);
+      track.style.setProperty("--slide-shift", Math.round(shift) + "px");
+
       var maxCardH = 0;
       slides.forEach(function (slide) {
         var card = slide.querySelector(".showcase-card");
@@ -625,7 +635,6 @@
         dot.classList.toggle("active", isActive);
         dot.setAttribute("aria-selected", String(isActive));
       });
-      syncCarouselHeight();
     }
 
     function goToSlide(next) {
@@ -661,35 +670,50 @@
       });
     });
 
-    // Drag / swipe support
+    // Drag / swipe support (ignores vertical & diagonal scrolls so mobile scrolling stays smooth)
     var startX = null;
-    carouselStage.addEventListener("pointerdown", function (e) {
-      if (e.target.closest("a, button")) return;
-      startX = e.clientX;
-      carouselStage.classList.add("is-dragging");
-    });
+    var startY = null;
+    var activePointerId = null;
+
+    carouselStage.addEventListener(
+      "pointerdown",
+      function (e) {
+        if (e.target.closest("a, button")) return;
+        startX = e.clientX;
+        startY = e.clientY;
+        activePointerId = e.pointerId;
+        if (e.pointerType === "mouse") {
+          carouselStage.classList.add("is-dragging");
+        }
+      },
+      { passive: true }
+    );
+
+    function resetDrag() {
+      startX = null;
+      startY = null;
+      activePointerId = null;
+      carouselStage.classList.remove("is-dragging");
+    }
 
     function endDrag(e) {
-      if (startX === null) return;
+      if (startX === null || (activePointerId !== null && e.pointerId !== activePointerId)) return;
       var deltaX = e.clientX - startX;
-      startX = null;
-      carouselStage.classList.remove("is-dragging");
-      if (deltaX > 50) {
-        goToSlide(activeIndex - 1);
-      } else if (deltaX < -50) {
-        goToSlide(activeIndex + 1);
+      var deltaY = e.clientY - startY;
+      resetDrag();
+      // Only switch slides on a clear horizontal swipe, never during vertical page scroll
+      if (Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
+        if (deltaX > 0) {
+          goToSlide(activeIndex - 1);
+        } else {
+          goToSlide(activeIndex + 1);
+        }
       }
     }
 
-    carouselStage.addEventListener("pointerup", endDrag);
-    carouselStage.addEventListener("pointercancel", function () {
-      startX = null;
-      carouselStage.classList.remove("is-dragging");
-    });
-    carouselStage.addEventListener("pointerleave", function () {
-      startX = null;
-      carouselStage.classList.remove("is-dragging");
-    });
+    carouselStage.addEventListener("pointerup", endDrag, { passive: true });
+    carouselStage.addEventListener("pointercancel", resetDrag, { passive: true });
+    carouselStage.addEventListener("pointerleave", resetDrag, { passive: true });
 
     // Keyboard Left/Right navigation when carousel has focus
     carouselStage.addEventListener("keydown", function (e) {
@@ -702,9 +726,24 @@
       }
     });
 
-    window.addEventListener("resize", syncCarouselHeight, { passive: true });
-    window.addEventListener("load", syncCarouselHeight);
+    // Only recompute layout when track width actually changes (avoids mobile URL-bar jitter!)
+    var resizeRaf = null;
+    window.addEventListener(
+      "resize",
+      function () {
+        if (resizeRaf) return;
+        resizeRaf = requestAnimationFrame(function () {
+          resizeRaf = null;
+          syncCarouselLayout(false);
+        });
+      },
+      { passive: true }
+    );
+    window.addEventListener("load", function () {
+      syncCarouselLayout(true);
+    });
     renderCarousel();
+    syncCarouselLayout(true);
   }
 
   /* ------------------------------------------------------------------------

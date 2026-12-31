@@ -397,9 +397,11 @@ header [data-tooltip]::after {
   bottom: -1px;
   left: 0;
   height: 2px;
-  width: 0%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
   background: linear-gradient(90deg, var(--primary), var(--indigo), var(--accent));
-  transition: width 0.08s linear;
 }
 
 .header-inner {
@@ -2922,10 +2924,11 @@ header [data-tooltip]::after {
   min-height: 540px;
   padding: 108px 0 28px;
   overflow-x: clip;
+  contain: layout style;
   display: flex;
   align-items: center;
   justify-content: center;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
@@ -2941,43 +2944,43 @@ header [data-tooltip]::after {
   width: 100%;
   max-width: 1152px;
   height: 440px;
+  --slide-shift: 450px;
 }
 
 .showcase-slide {
   position: absolute;
   top: 50%;
+  left: 50%;
   width: 500px;
   transform-origin: 50% 50%;
-  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.45s ease;
-  will-change: left, transform, opacity;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-/* Exact react-spring-3d-carousel offsetRadius=1 positions */
+/* Exact react-spring-3d-carousel offsetRadius=1 positions (pure GPU translate3d) */
 .showcase-slide[data-pos="0"] {
-  left: 50%;
   z-index: 30;
   opacity: 1;
   visibility: visible;
-  transform: translateY(-50%) translateX(-50%) scale(1);
+  transform: translate3d(-50%, -50%, 0) scale(1);
 }
 
 .showcase-slide[data-pos="-1"] {
-  left: 0%;
   z-index: 15;
   opacity: 0.38;
   visibility: visible;
-  transform: translateY(-50%) translateX(-25%) scale(0.5);
+  transform: translate3d(calc(-50% - var(--slide-shift)), -50%, 0) scale(0.5);
   cursor: pointer;
 }
 
 .showcase-slide[data-pos="1"] {
-  left: 100%;
   z-index: 15;
   opacity: 0.38;
   visibility: visible;
-  transform: translateY(-50%) translateX(-75%) scale(0.5);
+  transform: translate3d(calc(-50% + var(--slide-shift)), -50%, 0) scale(0.5);
   cursor: pointer;
 }
 
@@ -3272,14 +3275,12 @@ header [data-tooltip]::after {
   }
 
   .showcase-slide[data-pos="-1"] {
-    left: 0%;
-    transform: translateY(-50%) translateX(-25%) scale(0.5);
+    transform: translate3d(calc(-50% - var(--slide-shift)), -50%, 0) scale(0.5);
     opacity: 0.36;
   }
 
   .showcase-slide[data-pos="1"] {
-    left: 100%;
-    transform: translateY(-50%) translateX(-75%) scale(0.5);
+    transform: translate3d(calc(-50% + var(--slide-shift)), -50%, 0) scale(0.5);
     opacity: 0.36;
   }
 
@@ -3420,22 +3421,46 @@ header [data-tooltip]::after {
     width: 350px;
   }
 
+  .ambient-glow {
+    filter: blur(42px);
+    contain: strict;
+  }
+
+  .ambient-poly {
+    animation: none;
+  }
+
   .showcase-slide[data-pos="-1"] {
-    left: 0%;
     opacity: 0.34;
     visibility: visible;
     pointer-events: auto;
-    transform: translateY(-50%) translateX(-25%) scale(0.5);
+    transform: translate3d(calc(-50% - var(--slide-shift)), -50%, 0) scale(0.5);
     cursor: pointer;
   }
 
   .showcase-slide[data-pos="1"] {
-    left: 100%;
     opacity: 0.34;
     visibility: visible;
     pointer-events: auto;
-    transform: translateY(-50%) translateX(-75%) scale(0.5);
+    transform: translate3d(calc(-50% + var(--slide-shift)), -50%, 0) scale(0.5);
     cursor: pointer;
+  }
+
+  .tech-icon-chip {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .showcase-preview.glow-violet {
+    box-shadow: 0 0 28px rgba(177, 142, 255, 0.28);
+  }
+
+  .showcase-preview.glow-blue {
+    box-shadow: 0 0 28px rgba(79, 195, 247, 0.28);
+  }
+
+  .showcase-preview.glow-teal {
+    box-shadow: 0 0 28px rgba(0, 201, 182, 0.26);
   }
 
   .showcase-card {
@@ -3443,6 +3468,7 @@ header [data-tooltip]::after {
     padding-top: 118px;
     gap: 14px;
     border-radius: 14px;
+    box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.5);
   }
 
   .showcase-preview {
@@ -3708,14 +3734,12 @@ header [data-tooltip]::after {
   }
 
   .showcase-slide[data-pos="-1"] {
-    left: 0%;
-    transform: translateY(-50%) translateX(-25%) scale(0.5);
+    transform: translate3d(calc(-50% - var(--slide-shift)), -50%, 0) scale(0.5);
     opacity: 0.34;
   }
 
   .showcase-slide[data-pos="1"] {
-    left: 100%;
-    transform: translateY(-50%) translateX(-75%) scale(0.5);
+    transform: translate3d(calc(-50% + var(--slide-shift)), -50%, 0) scale(0.5);
     opacity: 0.34;
   }
 
